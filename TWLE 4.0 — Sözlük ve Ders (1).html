@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151515">
+<title>TWLE 2.0 — Sözlük</title>
+<meta name="claude:search" content="TWLE is a Turkish language-learning dictionary with a shared multilingual word list, personal word notebook, quizzes, XP badges, translation and a study assistant. Black and yellow design.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:#000}
+:root{--ink:#0b0b0f;--yd:#0f3a9e;--y:#1f5fe0;--red:#e11d2e;--bg:#eef2fa;--card:#fff;--line:#d9e0ee;--mut:#5b6478;--g:#e8f0ff;--gt:#1f4fb8;--r:#fdeaec;--rt:#b3121f;--t1:#e8f0ff;--t2:#e1ebff;--t3:#eaf1ff;--t4:#bcd0f7;--t5:#e6ecf8;--t6:#b9cff7;--t7:#bcd3ff;--hl:#4c8dff;--hs:#cfe0ff;--hp:#dbe7ff;--a1:#ffe3e6;--a2:#ffc2c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+header{background:var(--ink);padding:14px 16px 12px}
+.in{max-width:760px;margin:auto}
+.top{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--y);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center;box-shadow:3px 3px 0 var(--yd)}
+.brand{color:#fff;font-size:30px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--hl)}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+nav button{display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none;background:none;border:0;color:#d8d8d8;font:600 15px inherit;padding:10px 14px;border-radius:12px;cursor:pointer}
+nav button.on{background:var(--y);color:#fff;box-shadow:0 4px 0 var(--yd)}
+#install{width:100%;margin-top:10px;padding:13px;border-radius:14px;border:2px solid var(--hl);background:var(--y);color:#fff;box-shadow:0 4px 0 var(--yd);font:700 15px inherit;cursor:pointer}
+main{max-width:760px;margin:auto;padding:18px 16px 40px}
+section{display:none}section.on{display:block}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.head small{letter-spacing:2px;color:var(--mut);font-weight:600}
+.head h1{margin:2px 0 0;font-size:30px;letter-spacing:-1px}
+.rg{display:flex;align-items:center;gap:8px;flex:none}
+.bk{width:46px;height:46px;border-radius:50%;background:var(--t2);border:2px solid var(--line);display:grid;place-items:center;font-size:22px}
+.pair{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.hero{background:var(--y);color:#fff;border:2px solid var(--ink);border-radius:26px;padding:20px;box-shadow:4px 4px 0 var(--ink);position:relative;overflow:hidden}
+.hero::after{content:"Aa";position:absolute;right:16px;bottom:-34px;font-size:150px;font-weight:900;line-height:1;color:rgba(255,255,255,.14);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.cap{margin-top:10px;font-size:14px;color:var(--hp)}
+.hero small{letter-spacing:2px;font-weight:700;color:var(--hs)}
+.hero h2{margin:6px 0 4px;font-size:28px;line-height:1.1;letter-spacing:-1px}
+.hero p{margin:0 0 14px;color:var(--hp)}
+.sbox{display:flex;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:6px;gap:6px}
+.sbox input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;padding:10px;background:none}
+.sbox select{border:0;border-left:1px solid var(--line);background:none;font:600 13px inherit;padding:8px 2px;max-width:105px}
+.btn{border:0;background:var(--ink);color:#fff;font:700 15px inherit;padding:12px 16px;border-radius:14px;cursor:pointer}
+.btn.y{background:var(--y);color:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn.o{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chips span{color:var(--mut);font-weight:600;font-size:14px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 16px;font:inherit;font-size:15px;cursor:pointer}
+.chip.d{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700;box-shadow:3px 3px 0 var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;margin-top:16px}
+.card h3{margin:0 0 14px;font-size:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{background:var(--t2);border-radius:20px;padding:7px 14px;font-weight:700;font-size:14px;color:var(--gt)}
+.word{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 4px}
+.word h2{margin:0;font-size:48px;letter-spacing:-2px;line-height:1}
+.ib{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+.ib.on{background:var(--a1);border-color:var(--red);color:var(--red)}
+.pr{color:var(--mut);font-family:Georgia,serif;font-size:17px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.lbl{display:flex;align-items:center;gap:10px;font-weight:700;margin:20px 0 10px}
+.lbl i{font-style:normal;color:#fff;background:var(--y);width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.mean{display:flex;gap:12px;margin:10px 0;font-size:17px}
+.mean b{flex:none;width:32px;height:32px;border-radius:10px;background:var(--t5);display:grid;place-items:center;font-size:14px}
+.ex{background:var(--t3);border-left:4px solid var(--red);border-radius:12px;padding:14px 18px}
+.ex strong{font-size:19px}.ex div{color:var(--mut)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.links a{border:2px solid var(--ink);border-radius:14px;padding:11px 14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;background:#fff}
+.note{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line);color:var(--mut);font-size:14px}
+.band{display:flex;align-items:center;justify-content:space-between;background:var(--t1);border:1px solid var(--t4);border-radius:24px;padding:18px 20px;margin-top:16px}
+.band b{font-size:19px}.band p{margin:4px 0 0;color:var(--mut)}.band em{font-style:normal;font-size:46px;width:96px;height:68px;display:grid;place-items:center;flex:none;border-radius:12px;background:#fff;border:2px solid var(--t6);box-shadow:3px 3px 0 var(--t4);overflow:hidden;line-height:1}
+.rel{border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;background:#fff}
+.rel h4{margin:0 0 10px;font-size:14px;letter-spacing:1px}
+.rel.s h4{color:var(--gt)}.rel.a h4{color:var(--rt)}
+.pill{display:inline-block;margin:0 8px 8px 0;padding:9px 14px;border-radius:14px;border:1px solid;font-size:15px;cursor:pointer;font-family:inherit}
+.rel.s .pill{background:var(--g);border-color:var(--t6)}.rel.a .pill{background:var(--r);border-color:#f2cccc}
+.pill small{color:var(--mut);font-size:15px}
+textarea{width:100%;height:130px;border:2px solid var(--ink);border-radius:16px;padding:12px;font:inherit;background:#fff;resize:vertical}
+select.l{border:2px solid var(--ink);border-radius:12px;padding:10px;font:inherit;background:#fff;flex:1;min-width:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.opt{padding:16px 8px;border:2px solid var(--ink);border-radius:16px;background:#fff;font:600 17px inherit;cursor:pointer}
+.opt.ok{background:var(--t7)}.opt.no{background:var(--a2)}
+.nbi{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.nbi div{flex:1}.nbi small{color:var(--mut)}
+.big{font-size:20px;font-weight:700}
+#st,#qf{min-height:22px;color:var(--mut);font-size:14px;margin-top:10px}
+.sbox input,.sbox select{color:var(--ink)}
+.gal{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;color:var(--mut)}
+.gal a{flex:none}
+.gal img{height:150px;max-width:260px;object-fit:cover;border-radius:14px;border:2px solid var(--ink);display:block;background:var(--t5)}
+.cr{font-size:12px;color:var(--mut);margin-top:6px}
+.ex{margin-bottom:10px}
+@media(min-width:900px){.in{max-width:1060px}main{max-width:1060px}.hero h2{font-size:34px}#entry{display:grid;grid-template-columns:1.25fr 1fr;gap:0 18px;align-items:start}#entry>.card:first-child{grid-row:1/span 3}.gal img{height:190px}}
+@media(max-width:420px){.head h1{font-size:25px}.pair{font-size:12px;padding:8px 10px}.word h2{font-size:40px}.opts{grid-template-columns:1fr}}
+.ib.sm{width:38px;height:38px;font-size:16px;flex:none}
+.msgs{display:flex;flex-direction:column;gap:10px;max-height:55vh;min-height:140px;overflow-y:auto;padding:4px 2px}
+.m{max-width:90%;padding:12px 14px;border-radius:18px;font-size:16px;word-break:break-word}
+.m.u{align-self:flex-end;background:var(--y);color:#fff;border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.a .ib{margin-top:6px}
+.cin{display:flex;gap:8px;margin-top:12px}
+.cin input{flex:1;min-width:0;border:2px solid var(--ink);border-radius:14px;padding:12px;font:inherit;font-size:16px;background:#fff}
+.usr{margin-left:auto;display:flex;gap:6px;min-width:0}.usr select,.usr input{min-width:0;max-width:140px;border:2px solid var(--hl);border-radius:12px;padding:8px;font:600 14px inherit;background:#fff;color:var(--ink)}.usr button{border:0;border-radius:12px;background:var(--y);color:#fff;font:700 14px inherit;padding:8px 11px;cursor:pointer}[hidden]{display:none!important}
+summary{cursor:pointer;font-weight:700}#dl .chips{margin-bottom:0}
+#cs{min-height:20px;color:var(--mut);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="top"><div class="logo">Tw</div><div class="brand">TW<span>LE</span></div>
+    <div class="usr"><select id="us" aria-label="Kullanıcı"></select><button type="button" id="ua" title="Yeni kullanıcı ekle">👤+</button></div></div>
+  <form class="usr" id="uf" hidden style="margin-top:10px"><input id="un" placeholder="Adın" maxlength="20" autocomplete="off"><button>Ekle</button></form>
+  <nav id="tabs">
+    <button data-t="dict" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg> Sözlük</button><button data-t="nb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h8"/></svg> Kelime defterim</button>
+    <button data-t="quiz"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> Kelime sınavı</button><button data-t="ai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/></svg> Asistan</button><button data-t="tr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg> Çeviri</button>
+  </nav>
+  <button id="install">↓ Uygulamayı yükle</button>
+</div></header>
+<main>
+<section id="dict" class="on">
+  <div class="head"><div><small>TWLE / SÖZLÜK</small><h1 id="h1">Sözlük</h1></div><div class="rg"><div class="pair" id="pair">🌍 Otomatik → Türkçe</div><div class="bk">📚</div></div></div>
+  <div class="hero">
+    <small>KELİMEYİ BUL · ANLAMINI KEŞFET</small>
+    <h2>Bir kelime ara, yeni bir şey öğren.</h2>
+    <p>Anlam, kullanım örneği, kelime notu ve eş anlamlılarla dili adım adım geliştir.</p>
+    <form class="sbox" id="sf">
+      <svg style="margin-left:10px;flex:none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b0b0f" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" placeholder="Bir kelime yaz… ör. Haus" autocomplete="off" autocapitalize="off">
+      <select id="sl" aria-label="Dil"><option value="auto">Otomatik</option></select>
+      <button class="btn">Ara ↗</button>
+    </form>
+    <div style="margin-top:14px"><button type="button" class="btn o" id="gg">🌐 Google’da ara ↗</button></div>
+    <div class="cap">TWLE’de ara veya Google sonuçlarını aç</div>
+  </div>
+  <div class="chips" id="chips"><span>Hızlı keşfet:</span></div>
+  <details class="card" id="dl" style="margin:0"><summary></summary><select class="l" id="dlang" aria-label="Sözlük dili" style="width:100%;margin-top:12px"></select><input class="l" id="dq" type="search" placeholder="Kelime veya Türkçe anlam ara" style="width:100%;margin-top:8px;border:2px solid var(--ink);border-radius:12px;padding:10px;font:inherit"><div class="chips" style="max-height:320px;overflow-y:auto"></div></details>
+  <div id="entry"></div>
+</section>
+
+<section id="nb">
+  <div class="head"><div><small>TWLE / DEFTER</small><h1>Kelime defterim</h1></div></div>
+  <div class="card" id="nbl" style="margin-top:0"></div>
+  <div class="card"><h3>💾 Defterini taşı</h3><p>Defter yalnızca bu tarayıcıda saklanır. Başka bir bilgisayarda kullanmak için yedeği USB belleğe kaydet, orada geri yükle.</p>
+    <div class="links" style="gap:10px"><button type="button" class="btn o" id="ex">Yedeği kaydet</button><button type="button" class="btn o" id="im">Yedekten yükle</button><button type="button" class="btn o" id="ud">Bu kullanıcıyı sil</button></div>
+    <input type="file" id="imf" accept=".json,application/json" hidden><div id="bs" style="margin-top:10px;color:var(--mut)"></div></div>
+</section>
+
+<section id="quiz">
+  <div class="head"><div><small>TWLE / SINAV</small><h1>Kelime sınavı</h1></div></div>
+  <div class="card" id="qc" style="margin-top:0"></div>
+</section>
+
+<section id="ai">
+  <div class="head"><div><small>TWLE / YARDIMCI</small><h1>Çalışma yardımcısı</h1></div></div>
+  <div class="card" style="margin-top:0">
+    <div class="chips" id="aic" style="margin-top:0"></div>
+    <div class="msgs" id="msgs"></div>
+    <form class="cin" id="cf"><button type="button" class="ib" id="mic" title="Konuşarak yaz">🎤</button><input id="ci" placeholder="Bir şey sor… ör. bu kelimeyi cümlede kullan" autocomplete="off"><button class="btn y">Gönder</button></form>
+    <div id="cs"></div>
+  </div>
+</section>
+
+<section id="tr">
+  <div class="head"><div><small>TWLE / ÇEVİRİ</small><h1>Metin çevirisi</h1></div></div>
+  <div class="card" style="margin-top:0">
+    <div class="row"><select class="l" id="a"></select><button class="ib" id="sw" title="Değiştir">⇄</button><select class="l" id="b"></select></div>
+    <textarea id="src" maxlength="5000" placeholder="Çevirmek istediğin metni yaz…" style="margin-top:12px"></textarea>
+    <div class="links"><button class="btn o" id="go">ÇEVİR</button><button class="btn o" id="clr">Temizle</button></div>
+    <textarea id="res" readonly placeholder="Çeviri burada görünecek…" style="margin-top:12px"></textarea>
+    <div class="links"><button class="btn o" id="lis">🔊 Dinle</button><button class="btn o" id="cp">Kopyala</button></div>
+    <div id="st"></div>
+  </div>
+</section>
+</main>
+
+<!-- ORTAK SÖZLÜK: herkeste aynı. Satır biçimi: kelime|tür|Türkçe|İngilizce|Almanca örnek|Türkçe örnek -->
+<!-- ÇOK DİLLİ ORTAK SÖZLÜK · kaynak: PanLex Swadesh listeleri -->
+<script type="application/json" id="cok">{"c":[["su","water"],["ateş","fire"],["güneş","sun"],["ay","moon"],["yıldız","star"],["yağmur","rain"],["kar","snow"],["rüzgâr","wind"],["taş","stone"],["ağaç","tree"],["çiçek","flower"],["yaprak","leaf"],["dağ","mountain"],["deniz","sea"],["nehir","river"],["gökyüzü","sky"],["gün","day"],["gece","night"],["yıl","year"],["anne","mother"],["baba","father"],["çocuk","child"],["kadın","woman"],["erkek","man"],["köpek","dog"],["kuş","bird"],["balık","fish"],["baş","head"],["göz","eye"],["kulak","ear"],["burun","nose"],["ağız","mouth"],["el","hand"],["ayak","foot"],["kalp","heart"],["ad","name"],["yol","road"],["tuz","salt"],["yemek","eat"],["içmek","drink"],["uyumak","sleep"],["görmek","see"],["gelmek","come"],["büyük","big"],["küçük","small"],["yeni","new"],["eski","old"],["iyi","good"],["bir","one"],["iki","two"],["üç","three"],["dört","four"],["beş","five"]],"l":{"af":["water","fur","son","maan","ster","reën","sneeu","briesie","klip","bom","blom","blaar","berg","see","rivier","lug","dag","nag","jaar","moeder","vader","kind","vrou","man","hond","voël","fis","kop","oog","oor","nes","mond","hand","voet","hart","","","","","","","","","","","","","","","","","",""],"sq":["ujë","zjarr","diel","hënë","süz","shi","borë","erë","gur","dru","lule","fletë","mal","det","lumë","ha’va","ditë","natë","mot","nënë","at","fëmijë","grua","burrë","kʸen","zog","peshk","kokë","si","dëgjim","hundë","gojë","dorë","këmbë","zemër","","","","","","","","","","","","","","","","","",""],"ar":["ماء","نار","شمس","قمر","نجم","مطر","ثلج","ريح","حجر","شجرة","زهرة","ورقة","تلّ","بحر","جدْول","سماء","نهار","ليل","حَوْل","أم","أب","طِفْل","امرأة","رجل","كلب","طائِر","سمك","رأس","عين","أذن","أنْف","فم","يد","رِجْل","قلْب","","","","","","","","","","","","","","","","","",""],"hy":["ջուր","կրակ","արեւ","լուսին","աստղ","անձրեւ","ձյուն","քամի","քար","ծառ","ծաղիկ","տերեւ","լեռ","ծով","գետ","երկինք","օր","գիշեր","տարի","մայր","հայր","երեխա","կին","տղամարդ","շուն","թռչուն","ձուկ","գլուխ","աչք","ականջ","քիթ","բերան","ձեռք","ոտք","սիրտ","","","","","","","","","","","","","","","","","",""],"ay":["uma","kh~ana","inti","phaxsi","warawara","jallu","khunu","thaya","qala","qoqa","panqara","laph~i","koly~o","lamarquta","jawira","laqampu","uru","aruma","mara","mama","awki","lala","tawaqu","chacha","anu","jamachʼi","Caly~wa","pʼiqi","naira","Co","nasa","laka","ampara","kayu","lluqu","","","","","","","","","","","","","","","","","",""],"az":["su","od","günəş","ay","ulduz","yağış","qar","külək","daş","ağac","gül","yarpak","dağ","dəniz","çay","göy","gün","gecə","il","ana","ata","bala","qadın","erkәk","it","quş","balıq","baş","göz","qulaq","burun","ağız","əl","ayaq","ürək","","","","","","","","","","","","","","","","","",""],"bm":["dyi","goni","telé","kalo","dolo","","","finyẽ","kaba","jiri","feːre","fura","","","ba","","don","su","san","","fa","den","muso","ce","wulu","kono","jege","kun","nyé","tula","nun","da","","sen","dusu","jamu","sira","kɒgɒ","du","mi","si","ye","","","","","","","","","","",""],"eu":["ur","su","eguzki","ilargi","astro","euri","edur","haize","haic","arbola","lili","hosto","mendi","itsaso","ibai","ortzi","egun","arrac","urte","ama","aita","haur","andre","gizaseme","Cakur","Cori","arrain","buru","be","belarri","mutur","aho","esku","hanka","bihoc","","","","","","","","","","","","","","","","","",""],"be":["вада","агонь","сонца","месяц","зорка","дождж","сьнег","вецер","камень","дрэва","кветка","ліст","гара","мора","рака","неба","дзень","ноч","год","маці","бацька","дзіця","жанчына","мужчына","сабака","птушка","рыба","галава","вока","вуха","нос","вусны","далонь","ступня","сэрца","","","","","","","","","","","","","","","","","",""],"bn":["জল","আগুন","সূর্য","চাঁদ","তারা","বৃষ্টি","বরফ","বাতাস","পাথর","গাছ","ফুল","পাতা","পাহাড়","সমুদ্র","নদী","আকাশ","দিন","রাত","বছর","আম্মা","আব্বা","বাচ্চা","মহিলা","পুরুষ","কুকুর","পাখি","মাছ","মাথা","চোখ","কান","নাক","মুখ","হাত","পা","মন","","","","","","","","","","","","","","","","","",""],"bs":["voda","oganj","sunce","mjesec","zvijezda","kiša","snijeg","vjetar","kamen","drvo","cvijet","list","gora","more","rijeka","nebo","dan","noć","godina","majka","otac","dijete","žena","muškarac","pas","ptica","riba","glava","oko","uho","nos","usta","ruka","stopa","srce","","","","","","","","","","","","","","","","","",""],"bg":["вода","огън","слънце","луна","звезда","дъжд","сняг","вятър","камък","дърво","цвете","лист","планина","море","река","небе","ден","нощ","година","майка","баща","дете","жена","мъж","куче","птица","риба","глава","око","ухо","нос","уста","ръка","крак","сърце","","","","","","","","","","","","","","","","","",""],"ca":["aigua","foc","sol","lluna","estel","pluja","neu","vent","pedra","arbre","flor","fulla","mon","mar","corrent","cel","dia","nit","any","mare","pare","nen","dona","home","gos","ocell","peix","cap","ull","orella","nas","boca","ma","peu","cor","","","","","","","","","","","","","","","","","",""],"ceb":["tubig","kalayo","adlaw","bulan","bitoon","ulan","","hangin","bato","kahoy","bulak","dahon","bukid","dagat","sapa","langit","","gabii","tuig","inahan","amahan","anak","babaye","lalake","iro","langgam","isda","ulo","mata","dalunggan","ilong","ba-ba","kamot","tiil","kasingkasing","Nalan","agianan","","","","","","","","","","","","","","","",""],"zh-CN":["水","火","太阳","月亮","星","雨","雪","風","岩石","树","花","叶","丘","海","川","天","","夜","年","妈妈","父亲","儿童","女人","男人","狗","鳥","魚","头","眼睛","耳朵","鼻子","口","手","脚","心","名字","","","","","","","","","","","","","","","","",""],"zh-TW":["水","火","太阳","月亮","星","雨","雪","風","岩石","树","花","叶","丘","海","川","天","","夜","年","妈妈","父亲","儿童","女人","男人","狗","鳥","魚","头","眼睛","耳朵","鼻子","口","手","脚","心","名字","","","","","","","","","","","","","","","","",""],"hr":["voda","oganj","sunce","mesec","zvezda","dažd","sneg","vetar","kamen","drvo","cvet","list","gora","more","reka","nebo","dan","noć","godina","majka","otac","dete","žena","muškarac","kuče","ptica","riba","glava","oko","uho","nos","usta","ruka","stopa","srce","","","","","","","","","","","","","","","","","",""],"cs":["voda","oheň","slunce","luna","hvězda","déšt’","sníh","vítr","kámen","strom","květ","list","hora","moře","potok","nebe","den","noc","rok","arch. mateř","otec","dítě","žena","muž","pes","pták","riba","hlava","oko","ucho","nos","pusa","dlaň","chodidlo","srdce","","","","","","","","","","","","","","","","","",""],"da":["vand","ild","sol","måne","stjerne","regn","sne","vind","klippe","træ","blomst","blad","bakke","hav","bæk","himmel","dag","nat","år","moder","fader","barn","kvinde","mand","hund","fugl","fesk","hoved","øje","ea","næse","mund","hånd","fod","hjerte","","","","","","","","","","","","","","","","","",""],"nl":["water","vir","zon","maan","ster","regen","sneeuw","wind","rots","bom","bloem","blad","berg","zee","beek","hemel","dag","nacht","jaar","mamma","pappa","kind","vrouw","man","hond","vogel","vis","hoofd","oog","oor","nes","mond","hand","voet","hart","","","","","","","","","","","","","","","","","",""],"en":["water","fire","sun","moon","star","rain","snow","wind","stone","tree","flower","leaf","mountain","sea","river","sky","day","night","year","mother","father","child","woman","man","dog","bird","fish","head","eye","ear","nose","mouth","arm","foot","heart","","","","","","","","","","","","","","","","","",""],"eo":["akvo","fajro","suno","luno","stelo","pluvo","neĝo","vento","Stono","arbo","floro","folio","monto","maro","rivero","ĉielo","tago","nokto","jaro","patrino","patro","infano","virino","viro","hundo","birdo","fiŝo","kapo","okulo","orelo","nazo","buŝo","brako","kruro","koro","","","","","","","","","","","","","","","","","",""],"et":["vesi","tuli","paike","ku","tat","sadama","lumi","tuul","kalyu","pu","lill","%let","magi","meri","jõgi","taevas","päev","o","aasta","ema","isa","laps","naine","mees","koer","lind","kala","pea","silm","korv","nina","su","käsi","jalalaba","suda","","","","","","","","","","","","","","","","","",""],"ee":["esi","dzò","Ndokusu","ɥlètí","ɥlètíví","tsì","","yà","ekpe","ati","séɸòɸò","àmàkpà","tó","","tɔ̀","dzíŋ̀gɔ̀","kélì","eza","ɸè","dà","fòfó","ḍèví","ɲɔ́nù","ŋútsù","avu","xè","akpa","tà","Nku","eto","Noti","nù","","àfɔ̀","dzì","Nko","emo","dzè","","","","","","","","","","","","","","",""],"fil":["tubig","apoy","araw","buwan","bituin","ulan","niyebe","hangin","bato","puno","bulaklak","dahon","bundok","dagat","ilog","langit","","gabi","taon","ina","ama","anak","babae","lalake","aso","ibon","isda","ulo","mata","tainga","ilong","bibig","kamay","pa","puso","Nalan","","","","","","","","","","","","","","","","",""],"fi":["vesi","tuli","aurinko","kuu","tähti","sade","lumi","tuuli","kallio","puu","kukka","lehti","mäki","meri","joki","taivas","päivä","yö","vuosi","äiti","isä","lapsi","nainen","mies","koira","lintu","kala","pää","silmä","korva","nenä","suu","käsi","jalka","sydän","","","","","","","","","","","","","","","","","",""],"fr":["eau","feu","soleil","lune","étoile","pluie","neige","vent","pierre","arbre","fleur","feuille","montagne","mer","rivière","ciel","jour","nuit","an","mère","père","enfant","femme","homme","chien","oiseau","poisson","tête","oeil","oreille","nez","bouche","bras","pied","coeur","","","","","","","","","","","","","","","","","",""],"fy":["wetter","fjoer","sinne","moanne","stjer","reine","snie","wyn","stien","beam","blom","blêd","berch","see","rivier","loft","dei","nacht","jier","mem","heit","bern","frou","man","hun","fûgel","fisk","holle","each","ear","nes","mûle","hân","foet","hert","","","","","","","","","","","","","","","","","",""],"gl":["auga","lume","sol","lúa","Estrela","chuvia","neve","vento","pedra","arbore","flor","folla","monte","mar","río","ceo","día","noite","ano","mai","pai","neno","muller","home","can","ave","peixe","cabeza","ollo","orella","nariz","boca","man","pé","corazón","","","","","","","","","","","","","","","","","",""],"ka":["წყალი","ცეცხლი","მზე","მთვარე","ვარსკვლავი","წვიმა","თოვლი","ქარი","ქვა","ხე","ყვავილი","ფოთოლი","მთა","ზღვა","მდინარე","ცა","დღე","ღამე","წელი","დედა","მამა","ბავშვი","ქალი","კაცი","ძაღლი","ჩიტი","თევზი","თავი","თვალი","ყური","ცხვირი","პირი","ხელი","ტერფი","გული","","","","","","","","","","","","","","","","","",""],"de":["Wasser","Feuer","Sonne","Mond","Stern","Regen","Schnee","Wind","Stein","Baum","Blume","Blatt","Berg","Meer","Fluss","Himmel","Tag","Nacht","Jahr","Mutter","Vater","Kind","Frau","Mann","Hund","Vogel","Fisch","Kopf","Auge","Ohr","Nase","Mund","Hand","Fuss","Herz","","","","","","","","","","","","","","","","","",""],"el":["νερό","φωτιά","ήλιος","σελήνη","άστρο","βροχή","χιόνι","αέρας","πέτρα","δέντρο","λουλούδι","φύλλο","βουνό","θάλασσα","ποτάμι","ουρανός","μέρα","νύχτα","χρόνος","μάνα","πατέρας","παιδί","γυναίκα","άνδρας","σκύλος","πουλί","ψάρι","κεφάλι","μάτι","αυτί","μύτη","στόμα","χέρι","πόδι","καρδιά","","","","","","","","","","","","","","","","","",""],"gn":["y","ata","kuarahy","jasy","jasy~rata","ama","amaŋuʔiroʔɨ","yvytu","ita","mata","yvoty","togue","yvyty","para","ysyry","yvága","ára","pyhare","ara-ǰere","sy","ru","mitã","kuña","ava","jagua","guyra","pira","aka*","hesa","nambi","apy~ngw$a","juru","po","mby$","karaku","","","","","","","","","","","","","","","","","",""],"gu":["પાણી","આગ","સૂર્ય","ચંદ્ર","તારો","વરસાદ","બરફ","પવન","પથ્થર","ઝાડ","ફૂલ","પાન","પર્વત","દરિયો","નદી","આકાશ","દિવસ","રાત","વર્ષ","માતા","પિતા","બાળક","સ્ત્રી","પુરુષ","કૂતરો","પક્ષી","માછલી","માથું","આંખ","કાન","નાક","મોં","હાથ","પગ","હૃદય","","","","","","","","","","","","","","","","","",""],"ht":["dlo","dife","solèy","lalin","etw~al","lapli","lanèj","van","wòch","pyebwa","flè","fèy","mo*","lanmè","rivyè","syèl","jou","lannuit","ane","manman","papa","pitit","fanm","nonm","Se*","zwazo","pwason","tèt","je","zòrèy","ne*","bouch","men","pye","kè","","","","","","","","","","","","","","","","","",""],"ha":["ruwa","wuta","rana","wata","a","","kˀankˀara","guguwa","duc\"e","bishiya","fure","ganye","babban dutse","báhàa","kogi","sama","","dare","shekara","mahaifiya","mahaifi","'yáa","mace","miǯìː","kare","s\"uns\"u","kifi","kai","ido","kune","hanci","baki","hannu","k\"afa","zuciya","suna","haniya","","","","","","","","","","","","","","","",""],"haw":["wai","ahi","la","mahina","hoku","ua","hau","makani","haku","","pua","lau","kuahiwi","kai","kaha-wai","lani","ao","po","makahiki","makuahine","makua","keiki","haku wahine","kanaka","ilio","manu","iʔa","poʔo","maka","pepeiao","ihu","waha","","wawae","puʔuwai","inoa","ala","","","","","","","","","","","","","","","",""],"he":["מים","אש","שמש","ירח","כוכב","גשם","שלג","רוח","אבן","עץ","פרח","עלה","הר","ים","נהר","שמים","יום","לילה","שנה","אם","אב","ילד","אשה","איש","כלב","עוף","דג","ראש","עין","אזן","אף","פה","יד","כף רגל","לב","","","","","","","","","","","","","","","","","",""],"hi":["पानी","अग्नि","सूरज","चांद","तारा","बारिश","बर्फ़","हवा","पत्थर","पेड़","फूल","पत्ती","पहाड़","समंदर","नदी","आसमान","दिन","रात","बरस","माँ","पिता","बच्चा","औरत","आदमी","कुत्ता","चिड़िया","मछ्ली","सर","आँख","कान","नाक","मुख","हाथ","पांव","दिल","","","","","","","","","","","","","","","","","",""],"hu":["víz","tűz","nap","hold","csillag","eső","hó","szél","kő","fa","virág","levél","hegy","tenger","folyam","ég","","éj","esztendő","anya","apa","gyerek","asszony","férfi","eb","madár","hal","fej","szem","fül","orr","ajak","kéz","láb","szív","név","","","","","","","","","","","","","","","","",""],"is":["vatn","Eltir","soul","tungl","stjarna","rigna","snjór","vindur","steinn","tré","blóm","blað","fjall","sjór","á","himinn","dagur","nout","ár","móðir","faðir","barn","kona","karl","hintir","fugl","fiskir","höfuð","auga","eira","nef","munnur","hönd","fótur","hjarta","","","","","","","","","","","","","","","","","",""],"ilo":["danum","apoy","init","bulan","bituen","tudo","niebe","angin","bato","kayo","sabong","bulong","bantay","baybay","karayan","langit","aldaw","rabi","tawen","ina","ama","anak","babai","lalaki","aso","billit","ikan","ulo","mata","lapayag","agong","bibig","ima","saka","puso","","","","","","","","","","","","","","","","","",""],"id":["air","api","mata hari","bulan","bintang","hudyan","saldyu","angin","batu","pohon","bunga","daun","bukit","laut","anak sungai","angkasa","hari","malam","tahun","bunda","ayah","anak","céwék","cowok","andyiŋ","burung","ikan","kepala","mata","kuping","hidung","mulut","tangan","kaki","dyantuŋ","","","","","","","","","","","","","","","","","",""],"ga":["uisce","teine","grian","gealach","rionnag","báisteach","sneachd","gaoth","carraig","bile","blàth","bileog","ard","cuan","abhainn","adhar","là","oidhche","bliadhna","màthair","athair","leanabh","bean","fear","cù","eun","iasc","ceann","rosc","cluas","gaosán","beul","làmh","cas","cridhe","","","","","","","","","","","","","","","","","",""],"it":["acqua","fuoco","sole","luna","stella","pioggia","neve","vento","pietra","albero","fiore","foglia","montagna","mare","fiume","cielo","giorno","notte","anno","madre","padre","bambino","donna","uomo","cane","uccello","pesce","testa","occhio","orecchio","naso","bocca","mano","piede","cuore","","","","","","","","","","","","","","","","","",""],"ja":["水","火","太陽","月","星","雨","雪","風","岩","木","花","葉","丘","海","川","空","日","夜","年","お母さん","お父さん","子供","女","男","犬","鳥","魚","頭","目","耳","鼻","口","手","脚","心","","","","","","","","","","","","","","","","","",""],"jv":["bañu","apuy","","mbulan","kartika","jawah","","angin","sela","wit","kembang","godhong","","segara","","langit","","beŋi","tahun","ibu","bapa","anak","estri","jaler","asu","manuk","iwak","endhas","mata","kuping","grana","cangkem","asta","samparan","","asma","dalan","sarem","dahar","inum","sare","","","","","","","","","","","",""],"kk":["су","от","күн","ай","жұлдыз","жауын","қар","жел","тас","ағаш","гүл","жапырақ","тау","теңiз","дария","аспан","","түн","жыл","ана","ата","бала","қатын","ер","ит","құс","балық","бас","көз","құлақ","мұрын","ауыз","қол","аяқ","жүрек","ат","","","","","","","","","","","","","","","","",""],"km":["ទឹក","ភ្លើង","ថ្ងៃ","ខែ","ផ្កាយ","ភ្លៀង","ហិមៈ","ខ្យល់","ថ្ម","ដើមឈើ","ផ្កា","ស្លឹក","ភ្នំ","សមុទ្រ","ទន្លេ","មេឃ","","yop","ឆ្នាំ","ម៉ែ","ឳពុក","កូន","stri","purah","ឆ្កែ","sat slap","tr~i","ក្បាល","ភ្នែក","ត្រចៀក","ច្រមុះ","mat","ដៃ","ជើង","បេះដូង","ឈ្មោះ","","","","","","","","","","","","","","","","",""],"ko":["물","불","해","달","별","비","눈","바람","돌","나무","꽃","잎","메","바다","내","하늘","낮","밤","","어머니","아버지","아이","계집","남자","개","새","물고기","머리","","귀","코","입","손","발","염통","이름","길","","","","","","","","","","","","","","","",""],"ky":["суу","от","күн","ай","жылдыз","жамгыр","кар","жел","таш","дарак","гүл","жалбырак","тоо","деңиз","дарыя","асман","","түн","жыл","эне","ата","бала","аял","эркек","ит","куш","балык","баш","көз","кулак","мурун","ооз","кол","аяк","жүрөк","ат","","","","","","","","","","","","","","","","",""],"lo":["chon","akkhanii","tawan","dʉan","daaraa","fǒn","himá","lom","hǐn","máay","dɔ̀ɔk","bay","dɔɔy","mahǎasamùt","mâenáam","fáa","klaaŋwan","klaaŋkhʉʉn","khùap","mâeae","bìdaa","dèk","yǐŋ","chaay","mǎa","nók","plaa","hǔa","taa","hǔu","camùuk","pàak","mʉʉ","tháaw","cay","","","","","","","","","","","","","","","","","",""],"la":["akw~a","focus","sol","luna","astrum","imber","nix","ventus","lapis","arbor","flos","folium","clīvus","aequor","amnis","caelum","dies","noks","annus","mamma","pater","puer","femina","homō","canis","aucellus","piscis","caput","oculus","auricula","nasus","os","manus","pedīculus","cor","","","","","","","","","","","","","","","","","",""],"lv":["udens","uguns","saule","meness","zvaigzne","lietus","sniegs","vējš","akmens","koks","puk̩e","lapa","kalns","jūra","straume","debesis","diena","nakc","gads","māte","tēvs","bērns","sieviete","virietes","suns","putns","zivs","galva","acs","auss","deguns","mute","roka","kāja","sirds","","","","","","","","","","","","","","","","","",""],"ln":["mai","bamoto","moi","sánzá","monz~oto","mbúla","","mompɛpɛ","libángá","banzete","fulɛ́lɛ","Nk~asa","Ng~omb~a","mbú","ebale","likoló","mokɔlɔ","babutu","","mamá","papá","mwǎna","mwǎsí","mobáli","bambw$a","ndɛkɛ","bamb~isi","motó","liso","litoi","banzolo","mɔnɔkɔ","lobɔ́kɔ","lokolo","motéma","Nk~omb~o","balabala","","","","","","","","","","","","","","","",""],"lt":["vanduo","liepsna","saule","menulis","Sviesuly~s","lietus","sniegas","vé̇jas","akmuo","medis","gėlė","lapas","kalnas","jú̄ra","srovẽ̇","dangus","diena","naktis","metai","motina","té̇vas","jauniklis","moteris","Zmogus","Suo","paukštis","Zuvis","galva","akis","ausis","nosis","burna","ranka","koya","Sirdis","","","","","","","","","","","","","","","","","",""],"lb":["Waasser","Feier","Sonn","Mound","Stär","Reen","Schnéi","Loft","Steen","Bam","Blumm","Blat","Bierg","Mier","Floss","Himmel","Dag","Nuecht","Joer","Mamm","Papp","Kand","Fra","Mann","Hond","Vull","Fësch","Kapp","A","Ouer","Nues","Mond","Hand","Fouss","Häerz","","","","","","","","","","","","","","","","","",""],"mk":["вода","оган","сонце","месечина","ѕвезда","дожд","снег","ветер","камен","дрво","цвет","лист","планина","море","река","небо","ден","ноќ","година","мајка","татко","дете","жена","маж","куче","птица","риба","глава","око","уво","нос","уста","рака","стапало","срце","","","","","","","","","","","","","","","","","",""],"mg":["rano","afo","masaondra","volana","kintana","orana","lanezy","rivotra","vato","hazo","voninkazo","ravina","tondrombohitra","ranomasina","renirano","lanitra","andro","alina","taona","reny","ray","zaza","vehivavy","lehilahy","alika","vorona","haza-n-dráno","loha","maso","sofina","orona","vava","tanana","tongotra","fo","","","","","","","","","","","","","","","","","",""],"ms":["air","api","matahari","bulan","bintang","hujan","salji","angin","batu","pohon","bunga","daun","gunung","laut","batang","cakerawala","siang","malam","tahun","emak","ayah","anak","perempuan","lelaki","anjing","burung","ikan","hulu","mata","telinga","hidung","mulut","tangan","kaki","jantung","","","","","","","","","","","","","","","","","",""],"ml":["വെള്ളം","തീയ്","സൂര്യൻ","ചന്ദ്രൻ","താരം","പെയ്യുക","ഹിമം","കാറ്റ്","കല്ല്","മരം","പൂവ്","ഇല","കൊടുമുടി","കടൽ","പുഴ","ആകാശം","പകൽ","രാത്രി","കൊല്ലം","അമ്മ","അച്ഛന്","കുഞ്ഞ്","പെണ്ണു്","ആണ്","നായ","പക്ഷി","മത്സ്യം","തല","കണ്ണ്","ചെവി","നാസിക","വായ","കൈ","കാലടി","ചങ്കു്","","","","","","","","","","","","","","","","","",""],"mt":["ilma","nar","xemx","qamar","kewba","xita","silġ","riħ","Xajra","sijra","fjura","werqa","għolja","baħar","xmara","sema’","nhar","lejl","sena","omm","missier","tifel","mara","raġel","kelb","għasfur","Xuta","ras","Xan","widna","mnieħer","ħalq","id","riġel","qalb","","","","","","","","","","","","","","","","","",""],"mi":["hewai","ahi","ra","marama","whetu","maraŋai","huka","hau","kaamaka","rakau","pua","heaow","maunga","moana","awa","rangi","ao","poo","tau","Maamaa","matua","koohuŋa-huŋa","waahine","taane","egoorree","manu","ika","he aowpohó","he matta","taringa","he eih","he gaõwai","ringa","wae-wae","manawa","","","","","","","","","","","","","","","","","",""],"mr":["पाणी","आग","सूर्य","चंद्र","तारा","पाऊस","बर्फ","वारा","दगड","झाड","फूल","पान","डोंगर","समुद्र","नदी","आकाश","दिवस","रात्र","वर्ष","आई","वडील","मूल","स्त्री","पुरुष","कुत्रा","पक्षी","मासा","डोके","डोळा","कान","नाक","तोंड","हात","पाय","हृदय","","","","","","","","","","","","","","","","","",""],"mn":["ус","гал","нар","сар","од","бороо","цас","салхи","чулуу","мод","цэцэг","навч","таг","далай","гол","огторгуй","өдөр","шөнө","жил","эх","аав","маамуу","авгай","эр","нохой","шувуу","загас","толгой","нүд","чих","хамар","ам","гар","тавхай","зүрх","","","","","","","","","","","","","","","","","",""],"my":["ရေ","မီး","နေ","လ","ကြယ်","မိုး","နှင်း","လေ","ကျောက်","ပင်","ပန်း","ရွက်","တောင်","ပင်လယ်","မြစ်","","နေ့","ည","နှစ်","အမိ","အဖေ","ကလေး","","","ခွေး","ငှက်","ငါး","ခေါင်း","မျက်စိ","နား","နှခေါင်း","နှုတ်","လက်","ခြေ","နှလုံး","နာမည်","လမ်း","ဆား","","","","","","","","","","","","","","",""],"ne":["पानी","आगो","घाम","चन्द्रमा","तारा","वर्षा","हिउँ","हावा","ढुङ्गा","रूख","फूल","पात","पहाड","समुद्र","नदी","आकाश","दिन","रात","वर्ष","आमा","बुबा","बच्चा","महिला","पुरुष","कुकुर","चरा","माछा","टाउको","आँखा","कान","नाक","मुख","हात","खुट्टा","मुटु","","","","","","","","","","","","","","","","","",""],"no":["van","ild","sol","måne","stjerne","regn","snø","vind","stein","tre","blomst","blad","fjell","hav","elv","himmel","dag","nat","år","moder","fader","barn","kvinne","kar","hund","fugl","fisk","hode","eye","ere","nese","munn","hand","fot","hjerte","","","","","","","","","","","","","","","","","",""],"om":["bisaːn","abidda","aduː","addese","urǯi","bokkaː","","kʔilleːnsa","dʔagaː","","abaːboː","baːla","gaːra","","galaːna","waːkʔa","guyyaː","alkan","bara","ayyoː","abbaː","mučʔaː","dubbartiː","nama","sare","simbira","asa","mata","iya","gurra","funyan","afan","","lukka","lappʔeː","makʔaː","","assaboː","nyadʼᵘ","dʔuga","","","","","","","","","","","","",""],"pl":["voda","ogień","słońce","księżyc","gviazda","deszcz","śnieg","wiatr","kamień","drzewo","kwiat","liść","gura","morze","potok","firmament","dzień","noc","rok","matka","ojciec","dzieciątko","kobieta","mąż","pies","ptak","ryba","głowa","oko","ucho","nos","gęba","dłoń","stopa","serce","","","","","","","","","","","","","","","","","",""],"pt":["Egw~a","fogo","sol","lua","estrela","chuva","neve","vento","calhau","árvore","flor","folha","montanha","mar","córrego","céu","dia","noite","ano","mãe","pai","criança","mulher","homem","cachorro","ave","peix","cabeça","olho","orelha","nariz","boca","mão","pé","coração","","","","","","","","","","","","","","","","","",""],"pa":["ਪਾਣੀ","ਅੱਗ","ਸੂਰਜ","ਚੰਨ","ਤਾਰਾ","ਮੀਂਹ","ਬਰਫ਼","ਹਵਾ","ਪੱਥਰ","ਰੁੱਖ","ਫੁੱਲ","ਪੱਤਾ","ਪਹਾੜ","ਸਮੁੰਦਰ","ਦਰਿਆ","ਅਸਮਾਨ","ਦਿਨ","ਰਾਤ","ਸਾਲ","ਮਾਂ","ਪਿਓ","ਬੱਚਾ","ਔਰਤ","ਆਦਮੀ","ਕੁੱਤਾ","ਪੰਛੀ","ਮੱਛੀ","ਸਿਰ","ਅੱਖ","ਕੰਨ","ਨੱਕ","ਮੂੰਹ","ਹੱਥ","ਪੈਰ","ਦਿਲ","","","","","","","","","","","","","","","","","",""],"ro":["apă","foc","soare","lună","stea","ploaie","nea","vânt","piatra","%kopak","floare","%foaie","%colina","mare","fluviu","cer","zi","noapte","an","maică","tată","copil","femeie","bărbat","câine","pasăre","pește","cap","ochi","ureche","nas","gură","mână","laba piciorului","cord","","","","","","","","","","","","","","","","","",""],"ru":["вода","огонь","солнце","луна","звезда","дождь","снег","ветер","камень","дерево","цветок","лист","гора","море","река","небо","день","ночь","год","мать","отец","дитя","женщина","мужчина","собака","птица","рыба","голова","глаз","ухо","нос","рот","рука","нога","сердце","","","","","","","","","","","","","","","","","",""],"sm":["suasami","afi","la","masina","fetu","timu","","mat|aŋi","maʻa","","fuŋa","lau","mauga","sami","","laŋi","","po","tau|saŋa","tinā","tamā","","fafine","tamaloa","maile","manu","iʻa","ulu","mata","taliga","isu","gutu","","vae","fatu","igoa","ala","māsima","ai","inu","moe","","","","","","","","","","","",""],"gd":["doour","aile","grian","eayst","rollage","fliaghey","sniaghtey","geay","clagh","billey","blaa","duillag","py~enx~","faarkey","awin","aer","laa","oie","blein","moir","ayr","lhiannoo","ben","dooinney","kh~u","ushag","eeast","kione","sooill","cleaysh","srx~onx~","beeal","laue","cass","cree","","","","","","","","","","","","","","","","","",""],"sr":["вода","ватра","сунце","месец","звезда","дажд","снег","ветар","камен","дрво","цвет","лист","гора","море","река","небо","дан","ноћ","година","мајка","отац","дете","жена","мушкарац","куче","птица","риба","глава","око","уво","нос","уста","рука","стопа","срце","","","","","","","","","","","","","","","","","",""],"sk":["voda","oheň","slnko","mesiac","hviezda","dážď","sneh","vietor","kameň","strom","kvet","list","hora","more","rieka","nebo","deň","noc","rok","mama","otec","dieťa","žena","muž","pes","vták","riba","hlava","oko","ucho","nos","ústa","ruka","chodidlo","srdce","","","","","","","","","","","","","","","","","",""],"sl":["voda","ogenj","sonce","luna","zvezda","dež","sneg","veter","kamen","drevo","cvet","list","gora","morje","reka","nebo","dan","noč","leto","mati","oče","dete","ženska","moški","pes","ptica","riba","glava","oko","uho","nos","usta","roka","stopalo","srce","","","","","","","","","","","","","","","","","",""],"es":["agua","fuego","sol","luna","estrella","lluvia","nieve","viento","piedra","árbol","flor","hoja","montaña","mar","río","cielo","día","noche","año","madre","padre","niño","mujer","hombre","perro","pájaro","pez","cabeza","ojo","oreja","nariz","boca","mano","pie","corazón","","","","","","","","","","","","","","","","","",""],"su":["Cai","seuneu","panonpoe","bulan","bentang","hujan","salju","angin","batu","tangkal","kembang","daun","gunung","laut","wahangan","langit","poé","peuting","taun","ema","bapa","budak","awewe","lalaki","anjing","manuk","lauk","%sirah","mata","Ceuli","irung","baham","leungeun","suku","jantung","","","","","","","","","","","","","","","","","",""],"sw":["maji","moto","jua","mwezi","nyota","mvua","theluji","homu","jiwe","mti","ua","jani","kilima","bahari","mto","anga","mchana","usiku","mwaka","mama","baba","mtoto","bibi","mwanamume","mbwa","ndege","%samaki","kichwa","jicho","sikio","pua","kinywa","mkono","mgu","moyo","","","","","","","","","","","","","","","","","",""],"sv":["vatten","eld","sol","måne","stjärna","regn","snö","vind","klippa","träd","blomma","blad","backe","hav","bäck","himmel","dag","natt","år","mamma","fader","barn","kvinna","man","hund","fågel","fisk","huvud","öga","öra","näsa","mun","hand","fot","hjärta","","","","","","","","","","","","","","","","","",""],"tl":["tubig","apoy","araw","buwan","bituin","ulan","niyebe","hangin","bato","puno","bulaklak","dahon","bundok","dagat","ilog","langit","","gabi","taon","ina","ama","anak","babae","lalake","aso","ibon","isda","ulo","mata","tainga","ilong","bibig","kamay","pa","puso","Nalan","","","","","","","","","","","","","","","","",""],"tg":["об","оташ","офтоб","моҳ","ситора","борон","барф","шамол","санг","дарахт","гул","барг","кӯҳ","баҳр","дарё","осмон","рӯз","шаб","сол","модар","падар","бача","зан","мард","саг","парранда","моҳӣ","сар","чашм","гӯш","","даҳон","даст","по","дил","ном","","","","","","","","","","","","","","","","",""],"ta":["நீர்","தீ","ஞாயிறு","நிலா","விண்மீன்","பொழி","பனி","காற்று","கல்","மரம்","பூ","இலை","மலை","கடல்","ஆறு","வானம்","பகல்","இரவு","ஆண்டு","அம்மா","அப்பா","குழந்தை","பெண்","ஆண்","நாய்","பறவை","மீன்","தலை","கண்","காது","மூக்கு","வாய்","கை","அடி","ithayam","","","","","","","","","","","","","","","","","",""],"tt":["су","ут","кояш","ай","йолдыз","яңгыр","кар","җил","таш","агач","гөл","яфрак","тау","диңгез","елга","күк","көн","төн","ел","ана","ата","бала","хатын","ир","эт","кош","балык","баш","күз","колак","борын","авыз","кул","аяк","йөрәк","","","","","","","","","","","","","","","","","",""],"te":["నీరు","నిప్పు","పొద్దు","చందమామ","చుక్క","కురియు","మంచు","గాలి","రాయి","చెట్టు","పువ్వు","ఆకు","కొండ","కడలి","నది","ఆకాశం","పగలు","మాపు","యేడాది","అమ్మ","తండ్రి","పిల్ల","ఆడది","పురుషుడు","కుక్క","పక్షి","చేప","తల","కన్ను","చెవి","ముక్కు","నోరు","చెయ్యి","అడుగు","గుండె","","","","","","","","","","","","","","","","","",""],"th":["nam","fay","ตะวัน","บุหลัน","daw","ฝน","หิมะ","ลม","hin","may","ดอก","bay","คิริ","ทะเล","นที","นภา","กลางวัน","กลางคืน","ขวบ","ชนนี","ชนก","ศิศุ","ผู้หญิง","ชาย","ma","นก","pla","กะบาล","ta","hu","จมูก","ปาก","มือ","ตีน","มน","","","","","","","","","","","","","","","","","",""],"tk":["Caylamak","kostyor","gin","aý","yulduz","ýagmak","gar","ýel","daş","agaç","gül","yaprak","dag","deňiz","derýa","asman","gün","gije","ýyl","eje","däde","çaga","aýal","adam","güýük","guş","baluk","baş","garak","gulak","burun","agyz","el","aýak","ýürek","","","","","","","","","","","","","","","","","",""],"uk":["вода","ватра","сонце","місяць","зоря","дощ","сніг","вітер","камінь","дерево","квіти","лист","гора","море","ріка","небо","день","ніч","рік","матiр","батько","дитина","жінка","чoловiк","пес","птах","риба","голова","око","вухо","ніс","вуста","долоня","стопа","серце","","","","","","","","","","","","","","","","","",""],"ur":["پانی","آگ","سورج","چاند","ستارہ","بارش","برف","ہوا","پتھر","درخت","پھول","پتا","پہاڑ","سمندر","دریا","آسمان","دن","رات","سال","ماں","باپ","بچہ","عورت","مرد","کتا","پرندہ","مچھلی","سر","آنکھ","کان","ناک","منہ","ہاتھ","پاؤں","دل","","","","","","","","","","","","","","","","","",""],"uz":["suv","olov","kun","oy","yulduz","yomgʻir","qor","yel","tosh","darat","chechak","yaproq","togʻ","dengiz","daryo","koʻk","","kecha","yil","ona","ota","bola","ayol","erkak","it","qush","baliq","bosh","koz","quloq","burun","ogʻiz","qoʻl","oyoq","yurak","ism","","","","","","","","","","","","","","","","",""],"vi":["nuok","lua","mat troi","mặt trăng","%sao","mua","tuyết","gió","da","Tay","bông","la","doi","biển","sông","trời","ban ngày","ban đêm","năm","mẹ","bố","con","phụ nữ","trai","Th~o","chim","Ta","dau","mat","tai","mui","miệng","bàn tay","bàn chân","Cai tim","","","","","","","","","","","","","","","","","",""],"cy":["dobur","daig","grían","lleuad","rind","bráen","eira","awel","carreg","crann","blodeuyn","deilen","benn","fairrge","ab","aer","diwrnod","adaig","bliadain","mam","athair","lenab","ben","dyn","ci","aderyn","pysg","cenn","llygad","clust","srón","bél","lám","cos","calon","","","","","","","","","","","","","","","","","",""],"yo":["omi","ino*","oru*","oṣù","irawo","òjò","","afɛ́ːfɛ́","okuta","igi","ìtɔ̃ʏ̈nɔ́","ewe","oke","òkun omi-iyọ́","odò","oǯúː sɔ̃́mɔ̀","iǯɔ́","òru","ɔdṹ","iye","baba","ɔmɔ","obĩʏ̈rĩ","ɔkũʏ̈rĩ","aja","ɛyɛ","Eja","orí","oju","eti","imu*","ɛnu","ọwọ","ɛsɛ̀","ɔkɔ̃ʏ̈","oruko","","","","","","","","","","","","","","","","",""],"zu":["amanzi","baso","ilanga","inyanga","imbasa","imvula","","umoya","Ce","isihlahla","imbali","gembe","intaba","ulwandle","umfula","izulu","","siku","unyaka","umama","ubaba","umntwana","inina","indoda","inja","inyoni","Sanzi","ikhanda","ihlo","dlebe","ikhala","umlomo","isandla","unyawo","inhliziyo","bizo","dlela","","","","","","","","","","","","","","","",""]}}</script>
+<script type="text/plain" id="ortak">
+Apfel|İsim · der|elma|apple|Der Apfel ist rot.|Elma kırmızı.
+Wasser|İsim · das|su|water|Ich trinke Wasser.|Su içiyorum.
+Brot|İsim · das|ekmek|bread|Das Brot ist frisch.|Ekmek taze.
+Buch|İsim · das|kitap|book|Ich lese ein Buch.|Bir kitap okuyorum.
+Schule|İsim · die|okul|school|Die Schule ist groß.|Okul büyük.
+Lehrer|İsim · der|öğretmen|teacher|Der Lehrer ist nett.|Öğretmen nazik.
+Familie|İsim · die|aile|family|Meine Familie ist klein.|Ailem küçük.
+Mutter|İsim · die|anne|mother|Meine Mutter kocht.|Annem yemek yapıyor.
+Vater|İsim · der|baba|father|Mein Vater arbeitet.|Babam çalışıyor.
+Kind|İsim · das|çocuk|child|Das Kind spielt.|Çocuk oynuyor.
+Stadt|İsim · die|şehir|city|Die Stadt ist schön.|Şehir güzel.
+Straße|İsim · die|sokak; cadde|street|Die Straße ist lang.|Cadde uzun.
+Auto|İsim · das|araba|car|Das Auto ist neu.|Araba yeni.
+Hund|İsim · der|köpek|dog|Der Hund läuft.|Köpek koşuyor.
+Katze|İsim · die|kedi|cat|Die Katze schläft.|Kedi uyuyor.
+Baum|İsim · der|ağaç|tree|Der Baum ist hoch.|Ağaç yüksek.
+Sonne|İsim · die|güneş|sun|Die Sonne scheint.|Güneş parlıyor.
+Tag|İsim · der|gün|day|Heute ist ein guter Tag.|Bugün güzel bir gün.
+Nacht|İsim · die|gece|night|Die Nacht ist kalt.|Gece soğuk.
+Zeit|İsim · die|zaman|time|Ich habe keine Zeit.|Zamanım yok.
+Arbeit|İsim · die|iş; çalışma|work|Die Arbeit beginnt um acht.|İş sekizde başlıyor.
+gehen|Fiil|gitmek|to go|Wir gehen nach Hause.|Eve gidiyoruz.
+kommen|Fiil|gelmek|to come|Ich komme morgen.|Yarın geliyorum.
+essen|Fiil|yemek|to eat|Wir essen zusammen.|Birlikte yemek yiyoruz.
+trinken|Fiil|içmek|to drink|Er trinkt Tee.|O çay içiyor.
+lesen|Fiil|okumak|to read|Sie liest gern.|O okumayı seviyor.
+schreiben|Fiil|yazmak|to write|Ich schreibe einen Brief.|Bir mektup yazıyorum.
+groß|Sıfat|büyük|big|Der Garten ist groß.|Bahçe büyük.
+klein|Sıfat|küçük|small|Das Zimmer ist klein.|Oda küçük.
+neu|Sıfat|yeni|new|Mein Handy ist neu.|Telefonum yeni.
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RAW=`af|Afrikaanca|Afrikaans|ZA
+sq|Arnavutça|Albanian|AL
+am|Amharca|Amharic|ET
+ar|Arapça|Arabic|SA
+hy|Ermenice|Armenian|AM
+as|Assamca|Assamese|IN
+ay|Aymaraca|Aymara|BO
+az|Azerbaycanca|Azerbaijani|AZ
+bm|Bambara|Bambara|ML
+eu|Baskça|Basque|🏴#d52b1e#009b48
+be|Belarusça|Belarusian|BY
+bn|Bengalce|Bengali|BD
+bho|Bhojpuri|Bhojpuri|IN
+bs|Boşnakça|Bosnian|BA
+bg|Bulgarca|Bulgarian|BG
+ca|Katalanca|Catalan|🏴#c8102e#fcdd09
+ceb|Sebuano|Cebuano|PH
+zh-CN|Çince (Basit)|Chinese|CN
+zh-TW|Çince (Geleneksel)|Chinese|TW
+co|Korsikaca|Corsican|FR
+hr|Hırvatça|Croatian|HR
+cs|Çekçe|Czech|CZ
+da|Danca|Danish|DK
+dv|Divehi|Dhivehi|MV
+doi|Dogri|Dogri|IN
+nl|Felemenkçe|Dutch|NL
+en|İngilizce|English|GB
+eo|Esperanto|Esperanto|💚#009a3d#006b2b
+et|Estonca|Estonian|EE
+ee|Evece|Ewe|GH
+fil|Filipince|Tagalog|PH
+fi|Fince|Finnish|FI
+fr|Fransızca|French|FR
+fy|Frizce|West Frisian|NL
+gl|Galiçyaca|Galician|🏴#0073b7#1a1a1a
+ka|Gürcüce|Georgian|GE
+de|Almanca|German|DE
+el|Yunanca|Greek|GR
+gn|Guaranice|Guaraní|PY
+gu|Gujarati|Gujarati|IN
+ht|Haiti Kreyolu|Haitian Creole|HT
+ha|Hausa|Hausa|NG
+haw|Hawaii dili|Hawaiian|US
+he|İbranice|Hebrew|IL
+hi|Hintçe|Hindi|IN
+hmn|Hmong|Hmong|LA
+hu|Macarca|Hungarian|HU
+is|İzlandaca|Icelandic|IS
+ig|İgbo|Igbo|NG
+ilo|İlokano|Ilocano|PH
+id|Endonezce|Indonesian|ID
+ga|İrlandaca|Irish|IE
+it|İtalyanca|Italian|IT
+ja|Japonca|Japanese|JP
+jv|Cava dili|Javanese|ID
+kn|Kannada|Kannada|IN
+kk|Kazakça|Kazakh|KZ
+km|Kmerce|Khmer|KH
+rw|Kinyarvanda|Kinyarwanda|RW
+gom|Konkani|Konkani|IN
+ko|Korece|Korean|KR
+kri|Krio|Krio|SL
+ku|Kürtçe (Kurmanci)|Kurdish|☀️#ed1c24#278e43
+ckb|Kürtçe (Sorani)|Central Kurdish|☀️#ed1c24#278e43
+ky|Kırgızca|Kyrgyz|KG
+lo|Laoca|Lao|LA
+la|Latince|Latin|VA
+lv|Letonca|Latvian|LV
+ln|Lingala|Lingala|CD
+lt|Litvanca|Lithuanian|LT
+lg|Luganda|Luganda|UG
+lb|Lüksemburgca|Luxembourgish|LU
+mk|Makedonca|Macedonian|MK
+mai|Maithili|Maithili|IN
+mg|Malgaşça|Malagasy|MG
+ms|Malayca|Malay|MY
+ml|Malayalam|Malayalam|IN
+mt|Maltaca|Maltese|MT
+mi|Maori|Māori|NZ
+mr|Marathi|Marathi|IN
+mni-Mtei|Meiteilon (Manipuri)|Meitei|IN
+lus|Mizo|Mizo|IN
+mn|Moğolca|Mongolian|MN
+my|Birmanca|Burmese|MM
+ne|Nepalce|Nepali|NP
+no|Norveççe|Norwegian Bokmål|NO
+ny|Nyanja|Chichewa|MW
+or|Odia|Odia|IN
+om|Oromo|Oromo|ET
+ps|Peştuca|Pashto|AF
+fa|Farsça|Persian|IR
+pl|Lehçe|Polish|PL
+pt|Portekizce|Portuguese|PT
+pa|Pencapça|Punjabi|IN
+qu|Keçuva|Quechua|PE
+ro|Romence|Romanian|RO
+ru|Rusça|Russian|RU
+sm|Samoaca|Samoan|WS
+sa|Sanskritçe|Sanskrit|IN
+gd|İskoç Galcesi|Scottish Gaelic|🦄#005eb8#1a3f7a
+nso|Sepedi|Northern Sotho|ZA
+sr|Sırpça|Serbian|RS
+st|Sesotho|Southern Sotho|LS
+sn|Shona|Shona|ZW
+sd|Sindhi|Sindhi|PK
+si|Sinhala|Sinhalese|LK
+sk|Slovakça|Slovak|SK
+sl|Slovence|Slovene|SI
+so|Somalice|Somali|SO
+es|İspanyolca|Spanish|ES
+su|Sundaca|Sundanese|ID
+sw|Svahili|Swahili|TZ
+sv|İsveççe|Swedish|SE
+tl|Tagalogca|Tagalog|PH
+tg|Tacikçe|Tajik|TJ
+ta|Tamilce|Tamil|IN
+tt|Tatarca|Tatar|🟢#00843d#e4002b
+te|Telugu|Telugu|IN
+th|Tayca|Thai|TH
+ti|Tigrinya|Tigrinya|ER
+ts|Tsonga|Tsonga|ZA
+tr|Türkçe|Turkish|TR
+tk|Türkmence|Turkmen|TM
+ak|Twi|Akan|GH
+uk|Ukraynaca|Ukrainian|UA
+ur|Urduca|Urdu|PK
+ug|Uygurca|Uyghur|🌙#0a6cc1#00a651
+uz|Özbekçe|Uzbek|UZ
+vi|Vietnamca|Vietnamese|VN
+cy|Galce|Welsh|🐉#00712d#d30731
+xh|Xhosa|Xhosa|ZA
+yi|Yidiş|Yiddish|IL
+yo|Yoruba|Yoruba|NG
+zu|Zuluca|Zulu|ZA`;
+const CC="ZA#007749#de3831,AL#c8102e#7a0a1c,ET#078930#da121a,SA#006c35#004d26,AM#d90012#0033a0,IN#138808#ff9933,BO#d52b1e#007934,AZ#0083a8#e8112d,ML#0e9a2e#ce1126,BY#cf101a#007c30,BD#006a4e#f42a41,BA#002395#fecb00,BG#00966e#d62612,PH#0038a8#ce1126,CN#de2910#ffde00,TW#c8102e#1c3d94,FR#0055a4#ef4135,HR#171796#ff0000,CZ#11457e#d7141a,DK#c8102e#7a0a1c,MV#007e3a#d21034,NL#21468b#ae1c28,GB#012169#c8102e,EE#0072ce#1a1a1a,GH#006b3f#fcd116,FI#003580#1d5fd0,ES#aa151b#f1bf00,GE#c8102e#7a0a1c,DE#dd0000#ffce00,GR#0d5eaf#5b9bd5,PY#0038a8#d52b1e,HT#00209f#d21034,NG#008751#1a1a1a,US#002868#bf0a30,IL#0038b8#4a78d0,LA#ce1126#002868,HU#477050#ce2939,IS#02529c#dc1e35,ID#ce1126#1a1a1a,IE#169b62#ff883e,IT#009246#ce2b37,JP#bc002d#1a1a1a,KZ#00a3b8#fec50c,KH#032ea1#e00025,RW#0a7ec2#e5be01,KR#003478#cd2e3a,SL#17962f#0072c6,KG#e8112d#ffef00,LV#9e3039#6e1f27,CD#007fff#f7d618,LT#006a44#c1272d,UG#1a1a1a#d90000,LU#0090c8#ed2939,MK#d20000#ffe600,MG#007e3a#fc3d32,MY#010066#cc0001,MT#cf142b#7a0f1c,NZ#00247d#cc142b,MN#c4272f#015197,MM#1e7b34#fecb00,NP#dc143c#003893,NO#ba0c2f#00205b,MW#1a1a1a#ce1126,AF#1a1a1a#d32011,IR#239f40#da0000,PL#dc143c#8c0d26,PT#046a38#da291c,PE#d91023#1a1a1a,RO#002b7f#ce1126,RU#0039a6#d52b1e,WS#ce1126#002b7f,RS#0c4076#c6363c,LS#00209f#009543,ZW#006400#d40000,LK#8d153a#ffbe29,SK#0b4ea2#ee1c25,SI#005da4#ed1c24,SO#3a7bd5#1d4e9e,TZ#178a2e#00a3dd,SE#006aa7#fecc00,TJ#cc0000#006600,TH#2d2a6e#a51931,ER#1a6fc4#ea0437,TR#e30a17#8d0610,TM#00843d#d22630,UA#0057b7#ffd700,PK#01411c#2e7d32,UZ#0b8da8#1eb53a,VN#da251d#ffcd00,VA#8a6d00#f1c40f".split(",").reduce((o,x)=>(o[x.slice(0,2)]=x.slice(2),o),{});
+const T3=Object.fromEntries("af:afr,sq:sqi,am:amh,ar:ara,hy:hye,az:aze,eu:eus,be:bel,bn:ben,bs:bos,bg:bul,ca:cat,ceb:ceb,zh-CN:cmn,zh-TW:cmn,hr:hrv,cs:ces,da:dan,nl:nld,en:eng,eo:epo,et:est,fi:fin,fr:fra,fy:fry,gl:glg,ka:kat,de:deu,el:ell,gu:guj,ht:hat,he:heb,hi:hin,hu:hun,is:isl,id:ind,ga:gle,it:ita,ja:jpn,jv:jav,kn:kan,kk:kaz,km:khm,ko:kor,ku:kmr,ky:kir,lo:lao,la:lat,lv:lav,lt:lit,lb:ltz,mk:mkd,ms:zsm,ml:mal,mt:mlt,mi:mri,mr:mar,mn:khk,my:mya,ne:nep,no:nob,fa:pes,pl:pol,pt:por,pa:pan,ro:ron,ru:rus,sa:san,gd:gla,sr:srp,sk:slk,sl:slv,so:som,es:spa,sw:swh,sv:swe,tl:tgl,fil:tgl,tg:tgk,ta:tam,tt:tat,te:tel,th:tha,tr:tur,tk:tuk,uk:ukr,ur:urd,ug:uig,uz:uzb,vi:vie,cy:cym,yi:yid,yo:yor,zu:zul".split(",").map(x=>x.split(":")));
+const SP={en:"en-US",tr:"tr-TR",de:"de-DE",fr:"fr-FR",es:"es-ES",it:"it-IT",pt:"pt-PT",ru:"ru-RU",ja:"ja-JP",ko:"ko-KR",ar:"ar-SA",hi:"hi-IN",nl:"nl-NL",pl:"pl-PL",uk:"uk-UA",id:"id-ID",vi:"vi-VN",th:"th-TH",el:"el-GR",sv:"sv-SE",fa:"fa-IR",he:"he-IL",bn:"bn-BD",ro:"ro-RO",no:"nb-NO",fil:"fil-PH"};
+const L={},F={},EN={},TH={};
+for(const ln of RAW.trim().split("\n")){const [c,n,e,f]=ln.split("|");L[c]=[n,SP[c]||c];EN[c]=e;
+ const m=f.match(/^(.*?)(#[0-9a-f]{6})(#[0-9a-f]{6})$/i);
+ if(m){F[c]=m[1];TH[c]=[m[2],m[3]]}else{const k=CC[f];TH[c]=[k.slice(0,7),k.slice(7)];F[c]=[...f].map(ch=>String.fromCodePoint(127397+ch.charCodeAt())).join("")}}
+const SORT=Object.keys(L).sort((a,b)=>L[a][0].localeCompare(L[b][0],"tr"));
+const G=l=>L[l]||["Otomatik",""];
+const mm=c=>c;
+const wc=c=>({no:"nb"}[c]||c.split("-")[0]);
+const mixc=(a,b,p)=>{const f=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=f(a),y=f(b);return"#"+x.map((v,i)=>Math.round(v*(1-p)+y[i]*p).toString(16).padStart(2,"0")).join("")};
+const lumo=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const crat=h=>1.05/(lumo(h)+.05);
+function theme(c){let[P,A]=TH[c]||["#1f5fe0","#e11d2e"];for(let i=0;i<9&&crat(P)<4.5;i++)P=mixc(P,"#000000",.08);
+ const s=document.documentElement.style,W="#ffffff",K="#000000";
+ const v={"--y":P,"--red":A,"--yd":mixc(P,K,.4),"--bg":mixc(P,W,.93),"--line":mixc(P,W,.82),"--t1":mixc(P,W,.9),"--g":mixc(P,W,.9),"--t2":mixc(P,W,.86),"--t3":mixc(P,W,.92),"--t4":mixc(P,W,.7),"--t5":mixc(P,W,.9),"--t6":mixc(P,W,.72),"--t7":mixc(P,W,.68),"--gt":mixc(P,K,.3),"--hl":mixc(P,W,.4),"--hs":mixc(P,W,.8),"--hp":mixc(P,W,.88),"--r":mixc(A,W,.9),"--rt":mixc(A,K,.35),"--a1":mixc(A,W,.88),"--a2":mixc(A,W,.7)};
+ for(const k in v)s.setProperty(k,v[k])}
+let imgTok=0;const imgCache={};
+// Kullanıcıya özel anahtarlar ayrı tutulur. İlk kullanıcı eski anahtarları kullanır (eski defter kaybolmaz).
+const mem={};let UID="";
+const skey=k=>UID&&["nb","hist","wr","chat","xp","pref","gained","streak","notes"].includes(k)?"u:"+UID+":"+k:k;
+const ST={get(k,d){k=skey(k);try{return JSON.parse(mem[k]??localStorage.getItem(k))??d}catch{return d}},
+set(k,v){k=skey(k);const s=JSON.stringify(v);try{localStorage.setItem(k,s);delete mem[k]}catch{mem[k]=s;const b=$("#bs");if(b)b.textContent="⚠ Tarayıcı kayıt yapmaya izin vermiyor; sayfa kapanmadan yedek al."}}};
+UID=ST.get("uid","");
+
+// Örnek sözlük verisi (prototip)
+const D={
+gleich:{w:"gleich",p:"/glaıç/",pos:"Sıfat · Zarf",s:"aynı; eşit",m:["Aynı, benzer veya eşit olan.","Çok az sonra; hemen, birazdan.","Bir şeyin fark etmediğini veya aynı değerde olduğunu anlatabilir."],ex:["Wir sind gleich alt.","Biz aynı yaştayız."],et:"“Gleich”, Eski Yüksek Almanca “gilīh” biçimiyle ilişkilidir; temel anlamı “aynı, benzer” çevresinde gelişmiştir.",syn:[["identisch","özdeş"],["derselbe","aynı olan"],["ebenfalls","aynı şekilde"]],ant:[["ungleich","eşit olmayan"],["verschieden","farklı"]]},
+haus:{w:"Haus",p:"/haus/",pos:"İsim · das",s:"ev; bina",m:["Ev, konut.","Bina, yapı."],ex:["Das Haus ist sehr groß.","Ev çok büyük."],et:"“Haus”, Eski Yüksek Almanca “hūs” sözcüğüne dayanır.",syn:[["Gebäude","bina"],["Heim","yuva"]],ant:[]},
+schön:{w:"schön",p:"/şön/",pos:"Sıfat",s:"güzel; hoş",m:["Güzel, göze hoş görünen.","Hoş, keyifli."],ex:["Das Wetter ist heute schön.","Hava bugün güzel."],et:"“Schön”, Eski Yüksek Almanca “scōni” biçimiyle ilişkilidir.",syn:[["hübsch","hoş, sevimli"],["wunderbar","harika"]],ant:[["hässlich","çirkin"]]},
+lernen:{w:"lernen",p:"/lernın/",pos:"Fiil",s:"öğrenmek",m:["Öğrenmek.","Ders çalışmak."],ex:["Ich lerne jeden Tag Deutsch.","Her gün Almanca öğreniyorum."],et:"“Lernen”, Eski Yüksek Almanca “lernēn” sözcüğüne dayanır.",syn:[["studieren","öğrenim görmek"],["üben","alıştırma yapmak"]],ant:[["vergessen","unutmak"]]},
+freund:{w:"Freund",p:"/froynt/",pos:"İsim · der",s:"arkadaş",m:["Arkadaş.","Erkek arkadaş."],ex:["Er ist mein bester Freund.","O benim en iyi arkadaşım."],et:"“Freund”, Eski Yüksek Almanca “friunt” sözcüğüne dayanır.",syn:[["Kumpel","arkadaş"],["Kamerad","yoldaş"]],ant:[["Feind","düşman"]]}
+};
+for(const k in D)D[k].l="de";
+Object.assign(D.gleich,{en:"equal"});Object.assign(D.haus,{en:"house"});Object.assign(D["schön"],{en:"beautiful"});Object.assign(D.lernen,{en:"learning"});Object.assign(D.freund,{en:"friend"});
+for(const ln of $("#ortak").textContent.trim().split("\n")){const [w,pos,tr,en,de,dt]=ln.trim().split("|");
+  D[w.toLowerCase()]??={w,l:"de",p:"",pos,s:tr,m:[tr[0].toLocaleUpperCase("tr")+tr.slice(1)+"."],ex:[de,dt],en,syn:[],ant:[]}}
+
+// Sekmeler
+function tab(t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+ if(t==="nb")renderNb(); if(t==="quiz")quizHome();if(t==="ai")chatInit(); scrollTo(0,0)}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.t)};
+
+// Dil seçimleri
+for(const c of SORT)if(c!=="tr")$("#sl").add(new Option(L[c][0],c));
+for(const c of SORT){$("#a").add(new Option(L[c][0],c));$("#b").add(new Option(L[c][0],c))}
+$("#a").value="tr";$("#b").value="en";
+function pair(){const v=$("#sl").value;const n=v==="auto"?"Otomatik":(L[v]||["Otomatik"])[0];$("#pair").textContent=(F[v]||"🌍")+" "+n+" → Türkçe";$("#h1").textContent=v==="auto"?"Sözlük":n+" sözlük";theme(v==="auto"?null:v)}
+$("#sl").onchange=pair;pair();
+
+// Hızlı keşfet
+const RW=[["gleich","de"],["house","en"],["amor","es"],["merci","fr"],["ciao","it"],["obrigado","pt"],["спасибо","ru"],["水","zh-CN"],["ありがとう","ja"],["고양이","ko"],["شمس","ar"],["Wasser","de"],["sun","en"],["gato","es"],["livre","fr"],["libro","it"],["cidade","pt"],["книга","ru"],["Haus","de"],["schön","de"]];
+function go(w,l){$("#q").value=w;$("#sl").value=l;pair();search(w)}
+for(const [w,l] of RW.slice(0,8)){const b=document.createElement("button");b.className="chip";b.textContent=w;b.onclick=()=>go(w,l);$("#chips").append(b)}
+const rb=document.createElement("button");rb.className="chip d";rb.textContent="🎲 Rastgele kelime";
+rb.onclick=()=>{const[w,l]=RW[Math.floor(Math.random()*RW.length)];go(w,l)};$("#chips").append(rb);
+
+// Arama
+let cur=null;
+$("#sf").onsubmit=e=>{e.preventDefault();search($("#q").value)};
+const POS={noun:"İsim",verb:"Fiil",adjective:"Sıfat",adverb:"Zarf",pronoun:"Zamir",preposition:"Edat",conjunction:"Bağlaç",interjection:"Ünlem",numeral:"Sayı",particle:"Edat/Parçacık",article:"Belirteç",phrase:"Deyim","proper noun":"Özel isim",determiner:"Belirleyici",postposition:"Edat",contraction:"Kısaltma"};
+const safe=(p,d)=>Promise.resolve(p).catch(()=>d);
+const txt=h=>new DOMParser().parseFromString(h||"","text/html").body.textContent.trim();
+async function jget(u,ms=9000){const c=new AbortController(),k=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(k)}}
+const GL=c=>c==="he"?"iw":c;
+async function gt2(q,f,to){const j=await jget("https://translate.googleapis.com/translate_a/single?"+new URLSearchParams({client:"gtx",sl:f==="Autodetect"?"auto":GL(f),tl:GL(to),dt:"t",q}));
+ const o=(j[0]||[]).map(x=>x[0]).join("").trim();if(!o)throw 0;return{o,det:String(j[2]||"").replace(/^iw$/,"he").replace(/^jw$/,"jv").replace(/^zh$/,"zh-CN")}}
+async function mt(q,f,to){try{return(await gt2(q,f,to)).o}catch{}
+ const j=await jget("https://api.mymemory.translated.net/get?"+new URLSearchParams({q,langpair:(f==="Autodetect"?f:mm(f))+"|"+mm(to)}));
+ const o=j.responseData?.translatedText;if(j.responseStatus!==200||!o||/MYMEMORY WARNING|INVALID LANGUAGE|QUERY LENGTH/i.test(o))throw 0;return o}
+const byName=Object.fromEntries(Object.entries(EN).map(([c,n])=>[n,c]));
+function sections(tx){const out={},hs=[],re=/(?:^|\n)==\s*([^=\n][^=\n]*?)\s*==[ \t]*(?=\n)/g;let m;while(m=re.exec(tx))hs.push({n:m[1],i:m.index,e:re.lastIndex});
+ hs.forEach((h,k)=>{out[h.n]=tx.slice(h.e,hs[k+1]?hs[k+1].i:tx.length)});return out}
+async function wikt(w){for(const v of new Set([w,w.toLowerCase(),w[0].toUpperCase()+w.slice(1)])){
+ try{const j=await jget("https://en.wiktionary.org/w/api.php?"+new URLSearchParams({action:"parse",page:v,prop:"wikitext",format:"json",formatversion:2,origin:"*",redirects:1}));
+  const tx=j.parse?.wikitext;if(tx)return{w:v,tx,sec:sections(tx)}}catch{}}return null}
+const TL=r=>{let s=r;
+ s=s.replace(/\{\{(?:gloss|gl|non-gloss definition|n-g|ng)\|([^{}]*)\}\}/gi,"$1");
+ s=s.replace(/\{\{((?:[a-z]+(?: [a-z]+)? )of)\|[a-z-]+\|([^|{}]+)[^{}]*\}\}/gi,"$1 $2");
+ s=s.replace(/\{\{(?:l|link|m|m-self|mention|w|vern)\|[^|{}]*\|([^|{}]*)[^{}]*\}\}/gi,"$1");
+ for(let i=0;i<3;i++)s=s.replace(/\{\{[^{}]*\}\}/g,"");
+ return s.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,"$1").replace(/'{2,}/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim()};
+function parseDefs(s){const defs=[],poss=[];let pos="",last=null;
+ for(const ln of s.split("\n")){
+  const h=ln.match(/^={3,}\s*([^=]+?)\s*={3,}\s*$/);if(h){pos=h[1];if(POS[pos.toLowerCase()]&&!poss.includes(pos))poss.push(pos);continue}
+  if(!POS[pos.toLowerCase()])continue;
+  const d=ln.match(/^#\s+(.*)$/);
+  if(d){const x=TL(d[1]);last=null;if(x&&defs.length<4){last={x,ex:[]};defs.push(last)}continue}
+  const e=ln.match(/^#:\s+(.*)$/);
+  if(e&&last&&last.ex.length<2){const u=e[1].match(/\{\{(?:ux|uxi|usex)\|[^|}]+\|([^|}]+)(?:\|([^|}=]+))?/);const tx=u?TL(u[1]):TL(e[1]);if(tx)last.ex.push([tx,u&&u[2]?TL(u[2]):""])}}
+ return{defs,poss}}
+function wtext(all,w,code){const m=all.match(new RegExp("(?:^|\\n)==\\s*"+EN[code]+"\\s*==\\n([\\s\\S]*?)(?=\\n==[^=]|$)")),s=m?m[1]:"";
+ const names=x=>[...new Set(x.map(a=>a.replace(/\[\[|\]\]/g,"").replace(/#.*$/,"").trim()).filter(a=>a&&a.length<40&&!/[=:{}<>]/.test(a)&&a!==w))];
+ const sec=n=>{const k=s.match(new RegExp("={3,}\\s*"+n+"\\s*={3,}\\n([\\s\\S]*?)(?=\\n=|$)"));return k?k[1]:""};
+ const col=(tpl,sn)=>{const r=[];for(const k of s.matchAll(new RegExp("\\{\\{(?:"+tpl+")\\|"+wc(code)+"\\|([^}]*)\\}\\}","g")))r.push(...k[1].split("|"));
+  const b=sec(sn);for(const k of b.matchAll(new RegExp("\\{\\{(?:l|link|m)\\|"+wc(code)+"\\|([^|}]+)","g")))r.push(k[1]);for(const k of b.matchAll(/\[\[([^\]|#]+)/g))r.push(k[1]);return names(r)};
+ const ipa=(s.match(new RegExp("\\{\\{IPA\\|"+wc(code)+"\\|((?:/[^|}]+/)|(?:\\[[^|}]+\\]))"))||[])[1]||"";
+ return{syn:col("syn|synonyms","Synonyms").slice(0,6),ant:col("ant|antonyms","Antonyms").slice(0,6),ipa}}
+async function tato(w,code){
+ const j=await jget("https://tatoeba.org/en/api_v0/search?"+new URLSearchParams({from:T3[code],to:"tur",query:w,trans_filter:"limit",orphans:"no",unapproved:"no",sort:"relevance"}));
+ const r=[];for(const x of j.results||[]){const y=(x.translations||[]).flat().find(z=>z.lang==="tur");if(y&&x.text.length<110)r.push([x.text,y.text]);if(r.length>=3)break}return r}
+function rec(d){if(!d.s||d.l==="auto")return;const h=ST.get("hist",[]).filter(x=>!(x.w===d.w&&x.l===d.l));h.unshift({w:d.w,l:d.l,s:d.s});ST.set("hist",h.slice(0,60))}
+async function search(q){
+ q=q.trim();if(!q)return;
+ const sl=$("#sl").value,d0=D[q.toLowerCase()];
+ if(d0&&(sl==="auto"||sl===d0.l)){cur=d0;rec(d0);return show(d0)}
+ $("#entry").innerHTML='<div class="card">Aranıyor…</div>';
+ const [W,dt]=await Promise.all([safe(wikt(q),null),sl==="auto"?safe(gt2(q,"Autodetect","tr"),null):null]);
+ const det=dt&&L[dt.det]?dt.det:null;let code=null,defs=[],poss=[];
+ if(W){const has=c=>W.sec[EN[c]];code=sl!=="auto"?(has(sl)?sl:null):((det&&has(det)?det:null)||[...Object.keys(L).filter(c=>c!=="tr"),"tr"].find(has));if(code){const pd=parseDefs(W.sec[EN[code]]);defs=pd.defs;poss=pd.poss}}
+ const l=code||(sl==="auto"?(det||"auto"):sl),w=W&&code?W.w:q,from=l==="auto"?"Autodetect":l;
+ const lem=(defs[0]?.x.match(/(?:form|plural|person|participle|tense|inflection|comparative|superlative|genitive|dative|accusative|nominative|imperative|subjunctive)\b[^.]*?\bof\s+([\p{L}'’-]+)[\s:.;]*$/iu)||[])[1];
+ const [trw,en,wt,ta,dtr,lt]=await Promise.all([dt&&w===q?dt.o:safe(mt(w,from,"tr"),""),l==="en"?w:safe(mt(w,from,"en"),w),code?safe((async()=>wtext(W.tx,w,code))(),{}):{},code&&T3[code]?safe(tato(w,code),[]):[],Promise.all(defs.map(x=>safe(mt(x.x.slice(0,300),"en","tr"),x.x))),lem?safe(mt(lem,from,"tr"),""):""]);
+ if(!defs.length&&(!trw||trw.trim().toLowerCase()===w.toLowerCase())){const h=findShared(q,sl);if(h){cur=h;rec(h);return show(h)}$("#entry").innerHTML=!trw&&!W?'<div class="card"><b>İnternete ulaşılamadı.</b><br>Bu dosyayı Claude uygulamasının içindeki önizlemeden açtıysan internet kapalıdır. Dosyayı indirip <b>Chrome</b> ile aç ya da Netlify’a yükle. Wi-Fi veya mobil verinin açık olduğundan da emin ol.<br><br>İnternetsiz çalışan kelimeler yukarıdaki “Ortak sözlük” listesinde.</div>':'<div class="card">Bu kelime için sonuç bulunamadı. Yazımı ve dil seçimini kontrol et.</div>';return}
+ let exs=ta;
+ if(!exs.length){const raw=defs.flatMap(x=>x.ex).filter(e=>e[0]).slice(0,2);exs=await Promise.all(raw.map(async e=>[e[0],await safe(mt(e[0].slice(0,300),from,"tr"),e[1])]))}
+ const lm=lem&&lem.toLowerCase()!==w.toLowerCase()?lem:"";
+ const m=[...(trw?[trw]:[]),...(lm&&lt?["Temel biçim "+lm+": "+lt]:[]),...dtr.filter(x=>x&&x.toLowerCase()!==(trw||"").toLowerCase())];
+ const d={w,l,s:trw||m[0]||"",m,p:wt.ipa||"",pos:poss.map(x=>POS[x.toLowerCase()]||x).join(" · "),en,exs,lemma:lm,syn:(wt.syn||[]).map(x=>[x,""]),ant:(wt.ant||[]).map(x=>[x,""]),fallback:true};
+ cur=d;rec(d);show(d)}
+function fillRel(d){document.querySelectorAll(".pill").forEach(async p=>{const s=p.querySelector("small");if(s.textContent!=="…")return;
+ let v="";try{v=await mt(p.dataset.w,d.l==="auto"?"Autodetect":d.l,"tr")}catch{}
+ s.textContent=v;const it=[...(d.syn||[]),...(d.ant||[])].find(x=>x[0]===p.dataset.w);if(it)it[1]=v})}
+const gt=(w,l,t)=>`https://translate.google.com/?sl=${l}&tl=tr&text=${encodeURIComponent(t||w)}&op=translate`;
+function show(d){
+ theme(d.l);
+ const saved=ST.get("nb",[]).some(x=>x.w===d.w&&x.l===d.l),exs=d.exs||(d.ex?[d.ex]:[]);
+ const rel=(c,t,a)=>a&&a.length?`<div class="rel ${c}"><h4>${t}</h4>${a.map(x=>`<button class="pill" data-w="${esc(x[0])}">${esc(x[0])} · <small>${esc(x[1]||"…")}</small></button>`).join("")}</div>`:"";
+ $("#entry").innerHTML=`
+ <div class="card"><div class="row"><b style="font-size:20px">📖 Sözlük kaydı</b><span class="tag">${G(d.l)[0]} · Türkçe</span></div>
+  <div class="word"><h2>${esc(d.w)}</h2><button class="ib" id="sp" title="Dinle">🔊</button><button class="ib" id="sp2" title="Yavaş dinle">🐢</button><button class="ib ${saved?"on":""}" id="star" title="Deftere ekle">${saved?"★":"☆"}</button><button class="ib" id="sh" title="Paylaş"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11H5v10h14V11h-3M12 3v12M8 7l4-4 4 4"/></svg></button></div>
+  <div class="pr">${esc(d.p||"")} ${esc(d.pos||"")}</div>${d.lemma?`<div style="margin-top:12px"><button class="chip" id="lm">↪ Temel biçim: ${esc(d.lemma)}</button></div>`:""}
+  <div class="lbl"><i>🖼️</i>Görseller</div><div class="gal" id="gal">Görseller yükleniyor…</div><div class="cr">Görseller: Wikimedia Commons · dokununca lisans bilgisi açılır</div>
+  <div class="lbl"><i>📘</i>Türkçe anlamı</div>
+  ${d.m.map((x,i)=>`<div class="mean"><b>${i+1}</b><span>${esc(x)}</span></div>`).join("")}
+  ${exs.length?`<div class="lbl"><i>✍️</i>Örnek cümleler</div>${exs.map((e,i)=>`<div class="ex"><div class="row"><strong>${esc(e[0])}</strong><button class="ib sm" data-sp="${i}" title="Dinle">🔊</button></div><div>${esc(e[1]||"")}</div></div>`).join("")}`:""}
+  <div class="links"><a target="_blank" rel="noopener" href="${gt(d.w,d.l)}">Google Çeviri’de karşılaştır ↗</a>${exs[0]?`<a target="_blank" rel="noopener" href="${gt(d.w,d.l,exs[0][0])}">Örnek cümleyi çevir ↗</a>`:""}</div>
+  ${d.et?`<div class="lbl"><i>⏳</i>Köken ve kelime notu</div><div>${esc(d.et)}</div>`:""}
+  <div class="note">ⓘ <b>TWLE notu:</b> Bu sürüm bir arayüz prototipidir. Köken metinleri örnek içeriktir; gerçek ürün yayına alınmadan önce uzman sözlük kaynaklarıyla doğrulanmalıdır.${d.fallback?" Anlamlar Wiktionary ve Tatoeba kayıtlarından alınıp otomatik Türkçeye çevrilir; sonucu kontrol et.":""}${d.px?" Bu kayıt ortak çok dilli listedendir; hatalı karşılıklar olabilir.":""}</div>
+ </div>
+ <div class="band"><div><b>Kelimeyi bağlamıyla öğren</b><p>Anlamı, örnek içinde görerek daha kolay hatırla.</p></div><em>${F[d.l]||"🌍"}</em></div>
+ <div class="card"><h3>🔁 Kelime ilişkileri</h3>${rel("s","↗ EŞ ANLAMLILAR / YAKIN ANLAMLAR",d.syn)}${rel("a","↔ ZIT ANLAMLILAR",d.ant)}${(d.syn&&d.syn.length)||(d.ant&&d.ant.length)?"":"<p>Bu kelime için eş veya zıt anlamlı kaydı bulunamadı.</p>"}</div>
+ <div class="card"><h3>🧠 Mini öğrenme notu</h3><p>Kelimeyi öğrendikten sonra sınavda kendini dene. Yanlış bildiklerin daha sık, üst üste doğru bildiklerin ise daha seyrek karşına çıkar.</p><button class="btn y" id="ask">Bu kelimeyi sınavda sor →</button></div>`;
+ $("#sp").onclick=()=>speak(d.w,G(d.l)[1]);$("#sp2").onclick=()=>speak(d.w,G(d.l)[1],.6);document.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>speak(exs[b.dataset.sp][0],G(d.l)[1]));const lmb=$("#lm");if(lmb)lmb.onclick=()=>{$("#q").value=d.lemma;search(d.lemma)};loadImages(d,++imgTok);
+ $("#star").onclick=()=>{toggleNb(d);show(d)};
+ $("#sh").onclick=async()=>{const t=`${d.w} — ${d.s}`;try{navigator.share?await navigator.share({text:t}):await navigator.clipboard.writeText(t)}catch{}};
+ $("#ask").onclick=()=>{if(!ST.get("nb",[]).some(x=>x.w===d.w&&x.l===d.l))toggleNb(d);tab("quiz");startQuiz(d)};
+ document.querySelectorAll(".pill").forEach(p=>p.onclick=()=>{if(d.l!=="auto"){$("#sl").value=d.l;pair()}$("#q").value=p.dataset.w;search(p.dataset.w);scrollTo({top:0,behavior:"smooth"})});fillRel(d);
+}
+async function loadImages(d,tok){
+ const g=$("#gal"),term=(d.l==="en"?d.w:(d.en||d.w)).replace(/^to /,""),key=term.toLowerCase();
+ if(imgCache[key]){g.innerHTML=imgCache[key];return}
+ try{
+  const r=await fetch("https://commons.wikimedia.org/w/api.php?"+new URLSearchParams({action:"query",format:"json",origin:"*",generator:"search",gsrsearch:"filetype:bitmap intitle:"+term,gsrnamespace:6,gsrlimit:14,prop:"imageinfo",iiprop:"url|mime",iiurlwidth:480}));
+  const j=await r.json();
+  const ps=Object.values(j.query?.pages||{}).sort((a,b)=>a.index-b.index).filter(p=>/jpeg|png/.test(p.imageinfo?.[0]?.mime||"")&&p.imageinfo[0].thumburl).slice(0,8);
+  const h=ps.length?ps.map(p=>`<a target="_blank" rel="noopener" href="${esc(p.imageinfo[0].descriptionurl)}"><img loading="lazy" alt="${esc(term)}" src="${esc(p.imageinfo[0].thumburl)}" onerror="this.parentNode.remove()"></a>`).join(""):"Bu kelime için görsel bulunamadı.";
+  imgCache[key]=h;if(tok===imgTok)g.innerHTML=h;
+ }catch{if(tok===imgTok)g.textContent="Görseller yüklenemedi."}
+}
+function speak(t,l,rate){const p=(l||"en").split("-")[0].toLowerCase();t=String(t).replace(/[*_#`]/g,"");
+ const tts=()=>{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(l)u.lang=l;u.rate=rate||1;speechSynthesis.speak(u)};
+ const vs="speechSynthesis" in window?speechSynthesis.getVoices():[];
+ if(vs.some(v=>v.lang.toLowerCase().replace("_","-").startsWith(p)))return tts();
+ const a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+(p==="zh"?(/TW/i.test(l)?"zh-TW":"zh-CN"):p==="nb"?"no":p)+"&q="+encodeURIComponent(t.slice(0,190)));a.playbackRate=rate||1;a.play().catch(tts)}
+
+// Defter
+function toggleNb(d){let n=ST.get("nb",[]);const i=n.findIndex(x=>x.w===d.w&&x.l===d.l);
+ if(i>=0)n.splice(i,1);else n.push({w:d.w,l:d.l,s:d.s});ST.set("nb",n)}
+function renderNb(){const n=ST.get("nb",[]);
+ $("#nbl").innerHTML=n.length?n.map((x,i)=>`<div class="nbi"><div><span class="big">${esc(x.w)}</span><br><small>${esc(x.s)} · ${G(x.l)[0]}</small></div><button class="ib" data-s="${i}">🔊</button><button class="ib" data-r="${i}">✕</button></div>`).join(""):"Henüz kelime eklemedin. Sözlükte bir kelimenin yanındaki ☆ simgesine dokun.";
+ $("#nbl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=ST.get("nb",[]);
+  if(b.dataset.s!==undefined)speak(n[b.dataset.s].w,G(n[b.dataset.s].l)[1]);
+  if(b.dataset.r!==undefined){n.splice(b.dataset.r,1);ST.set("nb",n);renderNb()}}}
+
+// Sınav
+let Q=[],qi=0,score=0,done=false,ans=false;
+function pool(){const m=new Map();Object.values(D).forEach(d=>m.set(d.l+d.w,{w:d.w,l:d.l,s:d.s}));ST.get("hist",[]).forEach(x=>m.set(x.l+x.w,x));ST.get("nb",[]).forEach(x=>m.set(x.l+x.w,x));return[...m.values()]}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quizHome(){$("#qc").innerHTML=`<p>Defterindeki ve örnek sözlükteki kelimelerden 5 soru gelir. Yanlış bildiklerin daha sık sorulur.</p><button class="btn y" id="qs">5 Soruluk Sınava Başla</button>`;$("#qs").onclick=()=>startQuiz()}
+function startQuiz(first){
+ const st=ST.get("wr",{});let p=pool().map(x=>({x,w:1+2*(st[x.l+x.w]||0)}));Q=[];
+ if(first){const f=p.find(o=>o.x.w===first.w&&o.x.l===first.l);if(f){Q.push(f.x);p=p.filter(o=>o!==f)}}
+ while(Q.length<5&&p.length){let r=Math.random()*p.reduce((a,o)=>a+o.w,0),i=0;for(;i<p.length-1;i++){r-=p[i].w;if(r<0)break}Q.push(p[i].x);p.splice(i,1)}
+ qi=0;score=0;done=false;ask()}
+function ask(){
+ ans=false;const it=Q[qi],all=pool();
+ const ch=shuffle([it,...shuffle(all.filter(x=>x!==it&&x.s!==it.s)).slice(0,3)]);
+ $("#qc").innerHTML=`<div class="row"><b>Soru ${qi+1} / ${Q.length}</b><span class="tag">Puan: ${score}</span></div>
+ <p class="big" style="margin:18px 0 0">“${esc(it.w)}” kelimesinin Türkçesi nedir?</p>
+ <div class="opts">${ch.map((c,i)=>`<button class="opt" data-i="${i}">${esc(c.s)}</button>`).join("")}</div><div id="qf"></div><button class="btn" id="nx" hidden></button>`;
+ document.querySelectorAll(".opt").forEach((b,i)=>b.onclick=()=>{
+  if(ans)return;ans=true;const ok=ch[i]===it,wr=ST.get("wr",{}),k=it.l+it.w;
+  document.querySelectorAll(".opt").forEach((o,j)=>{o.disabled=true;if(ch[j]===it)o.classList.add("ok")});
+  if(ok){score++;wr[k]=Math.max(0,(wr[k]||0)-1);$("#qf").textContent="Doğru cevap! 🎉"}else{b.classList.add("no");wr[k]=(wr[k]||0)+1;$("#qf").textContent="Doğru cevap: "+it.s}
+  ST.set("wr",wr);const n=$("#nx");n.hidden=false;n.textContent=qi===Q.length-1?"Sonucu gör":"Sonraki soru"});
+ $("#nx").onclick=()=>{if(qi<Q.length-1){qi++;ask()}else finish()}}
+function finish(){
+ $("#qc").innerHTML=`<div style="text-align:center"><div style="font-size:60px">${score>=4?"🏆":"📘"}</div><p class="big">${Q.length} soruda ${score} doğru yaptın.</p><p>${score===Q.length?"Mükemmel! Hepsi doğru!":"Biraz daha çalışıp tekrar deneyebilirsin."}</p><button class="btn y" id="qs">Yeniden sınava gir</button></div>`;
+ $("#qs").onclick=()=>startQuiz()}
+
+// Çeviri
+function split(t,max){const s=t.match(/[^.!?。！？\n]+[.!?。！？]*\s*/g)||[t],out=[];let c="";const push=()=>{if(c.trim())out.push(c.trim());c=""};
+ for(let x of s){while(x.length>max){let k=x.lastIndexOf(" ",max);if(k<max/2)k=max;if((c+x.slice(0,k)).length>max)push();c+=x.slice(0,k);push();x=x.slice(k)}if((c+x).length>max)push();c+=x}push();return out}
+async function chunk(q,f,t){return mt(q,f,t)}
+$("#go").onclick=async()=>{const t=$("#src").value.trim(),f=$("#a").value,to=$("#b").value;
+ if(!t){$("#st").textContent="Önce bir metin yaz.";return}if(f===to){$("#st").textContent="Kaynak ve hedef dil aynı.";return}
+ $("#go").disabled=true;const parts=[],cs=split(t,450);
+ try{for(let i=0;i<cs.length;i++){$("#st").textContent=`Çevriliyor… (${i+1}/${cs.length})`;parts.push(await chunk(cs[i],f,to))}
+  $("#res").value=parts.join(" ");$("#st").textContent="Çeviri tamamlandı. Sonucu kontrol etmeyi unutma."}
+ catch(e){$("#st").textContent="Çeviri yapılamadı: "+(e&&e.message&&e.message!=="Failed to fetch"?e.message:"servise ulaşılamadı, internet bağlantını kontrol edip tekrar dene.")}
+ $("#go").disabled=false};
+$("#sw").onclick=()=>{[$("#a").value,$("#b").value]=[$("#b").value,$("#a").value];[$("#src").value,$("#res").value]=[$("#res").value,$("#src").value]};
+$("#clr").onclick=()=>{$("#src").value=$("#res").value="";$("#st").textContent=""};
+$("#lis").onclick=()=>$("#res").value&&speak($("#res").value,L[$("#b").value][1]);
+$("#cp").onclick=async()=>{if(!$("#res").value)return;try{await navigator.clipboard.writeText($("#res").value);$("#st").textContent="Çeviri kopyalandı."}catch{$("#res").select()}};
+
+// Çalışma asistanı — geliştirilmiş yerel yardımcı + isteğe bağlı çevrimiçi AI
+let chat=ST.get("chat",[]);
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+function addMsg(r,c){
+ const el=document.createElement("div");el.className="m "+(r==="user"?"u":"a");
+ el.innerHTML=fmt(c)+(r==="user"?"":'<div><button class="ib sm" title="Sesli oku">🔊</button></div>');
+ const b=el.querySelector("button");if(b)b.onclick=()=>speak(c,"tr-TR");
+ $("#msgs").append(el);$("#msgs").scrollTop=1e9;return el
+}
+function chatInit(){
+ $("#msgs").innerHTML="";
+ if(!chat.length)addMsg("assistant","Merhaba! Ben TWLE çalışma asistanıyım. 🌟\n\nKelime açıklayabilir, cümle çevirebilir, dil bilgisi anlatabilir ve kelime defterinden sana mini sınav yapabilirim.\n\nBaşlamak için aşağıdaki kısayolları kullanabilir veya doğrudan soru yazabilirsin.");
+ chat.forEach(x=>addMsg(x.role,x.content))
+}
+let qa=null,quizMode="meaning";
+const assistantHelp="Şunları yapabilirim:\n• Açık olan kelimenin anlamını, okunuşunu ve kullanımını açıklarım.\n• Örnek cümle ve eş/zıt anlamlıları gösteririm.\n• Kısa metinleri Türkçeye veya seçtiğin dile çevirmeye yardımcı olurum.\n• Simple Present, zamirler, çoğullar ve temel İngilizce konularını anlatırım.\n• Kelime defterinden mini sınav yaparım.\n\nİpucu: “Bana Simple Present anlat”, “Bu cümleyi çevir: I like football” veya “Beni kelimelerden sına” yaz.";
+function local(text){
+ const raw=text.trim(),t=raw.toLocaleLowerCase("tr-TR").replace(/\s*\([^)]*\)\s*$/,"");
+ if(qa){
+  const a=qa;qa=null;
+  const norm=x=>String(x).toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.!?,]/g,"").trim();
+  const accepted=[a.s,...String(a.s).split(/[;,]/)].map(norm);
+  if(accepted.some(x=>x&&norm(raw)===x)||norm(raw).includes(norm(a.s)))
+   return "Doğru cevap! 🎉 **"+a.w+"** = "+a.s+"\n\nHarika gidiyorsun! İstersen bir soru daha sorabilirim.";
+  return "Güzel deneme! Doğru cevap **"+a.s+"** idi.\n\nBu kelimeyi sözlükte açıp tekrar çalışabilirsin. “Beni tekrar sına” yazman yeterli.";
+ }
+ if(/^(merhaba|selam|hey|hi|hello|günaydın|iyi günler|iyi akşamlar)\b/.test(t))
+  return "Merhaba! 😊 Bugün ne öğrenmek istersin? Bir kelime sorabilir, cümle çevirebilir veya İngilizce dil bilgisi çalışabiliriz.";
+ if(/yardım|neler yap|ne yapabil|nasıl kullan/.test(t))return assistantHelp;
+ if(/sına|sınav|test|quiz|soru sor/.test(t)){
+  const p=pool();if(!p.length)return "Henüz sınav için yeterli kelime yok. Önce Sözlük sekmesinde kelimeler ara veya Kelime Defterim'e kelime ekle.";
+  const x=p[Math.floor(Math.random()*p.length)];qa=x;quizMode="meaning";
+  return "Mini sınav başlıyor! 🧠\n\n**"+x.w+"** kelimesinin Türkçe anlamı nedir?\n\nCevabını yaz; sonra kontrol edeyim.";
+ }
+ if(/defterimde|kelime defter/.test(t)){
+  const n=ST.get("nb",[]);
+  return n.length?"Kelime defterinde **"+n.length+"** kelime var:\n"+n.slice(0,12).map((x,i)=>(i+1)+". **"+x.w+"** — "+x.s).join("\n")+(n.length>12?"\n…":""):"Kelime defterin henüz boş. Sözlükte yıldız simgesine dokunarak kelime ekleyebilirsin.";
+ }
+ if(/simple present|geniş zaman|do does/.test(t))
+  return "**Simple Present Tense (Geniş Zaman)**\n\nAlışkanlıkları, rutinleri ve genel doğruları anlatır.\n\n**Olumlu:** I/You/We/They + fiil. He/She/It + fiil-s.\n• I play football. — Futbol oynarım.\n• She plays tennis. — O tenis oynar.\n\n**Olumsuz:** do not (don't) / does not (doesn't) + fiilin yalın hâli.\n• I don't like milk.\n• He doesn't play basketball.\n\n**Soru:** Do/Does + özne + fiil?\n• Do you speak English?\n• Does she read books?\n\nDikkat: Does/doesn't kullanıldığında fiile ayrıca -s eklenmez.";
+ if(/present continuous|şimdiki zaman|am is are.*ing/.test(t))
+  return "**Present Continuous (Şimdiki Zaman)**\n\nŞu anda yapılan işleri anlatır.\n\n**Özne + am/is/are + fiil-ing**\n• I am studying. — Ders çalışıyorum.\n• She is reading. — O kitap okuyor.\n• They are playing. — Onlar oyun oynuyor.\n\nOlumsuzda am not / isn't / aren't; soruda am/is/are başa gelir.";
+ if(/past simple|geçmiş zaman|did /.test(t))
+  return "**Past Simple (Geçmiş Zaman)**\n\nGeçmişte başlayıp bitmiş olayları anlatır.\n\n• I watched a film yesterday. — Dün film izledim.\n• She went to school. — O okula gitti.\n\nOlumsuz: didn't + fiilin yalın hâli. Soru: Did + özne + fiilin yalın hâli?\nÖrnek: Did you play? / I didn't play.";
+ if(/zamir|pronoun/.test(t))
+  return "**İngilizce kişi zamirleri**\n\n• I — ben\n• You — sen/siz\n• He — o (erkek)\n• She — o (kadın)\n• It — o (cansız/hayvan)\n• We — biz\n• They — onlar\n\nÖrnek: **She** is my friend. — O benim arkadaşım.";
+ if(/çoğul|plural/.test(t))
+  return "**İngilizcede çoğul isimler**\n\nÇoğu isme **-s** eklenir: book → books.\n-s, -sh, -ch, -x, -o ile bitenlerin çoğuna **-es** gelir: bus → buses.\nSessiz harf + y: y düşer, **-ies** gelir: baby → babies.\nBazıları düzensizdir: child → children, man → men.";
+ if(/a an the|articles|artikeller/.test(t))
+  return "**A / An / The**\n\n• **A:** Sessiz sesle başlayan tekil, belirsiz isim: a book.\n• **An:** Sesli sesle başlayan tekil, belirsiz isim: an apple.\n• **The:** Belirli/bilinen şey: the sun.\n\nÖrnek: I see **a** dog. **The** dog is brown.";
+ if(/eş anlam|zıt anlam|karşıt anlam/.test(t)){
+  if(!cur)return "Eş ve zıt anlamlarını bulmam için önce Sözlük sekmesinde bir kelime ara.";
+  const f=a=>(a||[]).map(x=>x[0]+(x[1]?" ("+x[1]+")":"")).join(", ")||"bulunamadı";
+  return "**"+cur.w+"**\n\n**Eş anlamlılar:** "+f(cur.syn)+"\n**Zıt anlamlılar:** "+f(cur.ant);
+ }
+ if(/örnek|cümle kur|cümlede kullan/.test(t)){
+  if(!cur)return "Örnek cümle hazırlamam için önce Sözlük sekmesinde bir kelime ara.";
+  const e=(cur.exs||[]).slice(0,4);
+  return e.length?"**"+cur.w+"** için örnek cümleler:\n\n"+e.map((x,i)=>(i+1)+". "+x[0]+(x[1]?"\n   Türkçesi: "+x[1]:"")).join("\n\n"):"Bu kelime için kayıtlı örnek cümle bulunamadı.";
+ }
+ if(/oku|sesli|telaffuz/.test(t)){
+  if(!cur)return "Sesli okumam için önce Sözlük sekmesinde bir kelime ara.";
+  speak(cur.w,G(cur.l)[1]);return "🔊 **"+cur.w+"** kelimesini sesli okuyorum."+(cur.p?"\nOkunuş: "+cur.p:"");
+ }
+ if(/açıkla|anlamı|ne demek|kelime/.test(t)&&cur){
+  return "**"+cur.w+"**"+(cur.p?" · "+cur.p:"")+(cur.pos?" · "+cur.pos:"")+"\n\n**Türkçe anlamı:**\n"+(cur.m||[cur.s]).filter(Boolean).map((x,i)=>(i+1)+". "+x).join("\n")+"\n\n"+(cur.en?"İngilizce karşılığı: "+cur.en+"\n":"")+"İstersen örnek cümlelerini veya eş/zıt anlamlılarını da gösterebilirim.";
+ }
+ if(/çevir|translate|translation/.test(t)){
+  const m=raw.match(/(?:çevir|translate)\s*[:：-]?\s*(.+)$/i);
+  if(m&&m[1])return "Çeviri isteğini aldım. Metni **Çeviri** sekmesine yapıştırıp kaynak ve hedef dili seçerek çevirebilirsin.\n\nİnternet bağlantısı gerekir.";
+  return "Çevirmek istediğin metni “Çevir: I like learning English” biçiminde yazabilir veya Çeviri sekmesini kullanabilirsin.";
+ }
+ if(!cur)return "Bu konuda sana yardımcı olmaya çalışayım! 😊\n\nDaha doğru kelime açıklaması için önce Sözlük sekmesinde bir kelime ara. İngilizce gramer için “Simple Present anlat” gibi bir konu yazabilirsin.\n\nYapabildiklerimi görmek için **Yardım** yaz.";
+ return "Şu anda sözlükte **"+cur.w+"** açık.\n\n"+(cur.m||[cur.s]).filter(Boolean).slice(0,3).map((x,i)=>(i+1)+". "+x).join("\n")+"\n\nBu kelimeyle ilgili “örnek cümle”, “eş anlamlı”, “zıt anlamlı” veya “sesli oku” yazabilirsin. Başka bir konu için de sorunu biraz daha açık yaz.";
+}
+async function chatAsk(text){
+ text=text.trim();if(!text)return;
+ chat.push({role:"user",content:text});addMsg("user",text);$("#ci").value="";$("#cs").textContent="";
+ const send=$("#cf").querySelector("button[type=submit],button:not([type])");if(send)send.disabled=true;
+ let rep=null,usedOnline=false;const owner=UID;
+ // Yayınlanan sayfada yapay zekâ: sample yeteneği
+  if(AI&&!qa){const th=addMsg("assistant","Yanıt hazırlanıyor…");
+    const sys=`Adın TWLE AI; ders çalışma ve dil öğrenme asistanısın. Hangi model olduğun sorulursa Claude ile çalıştığını söyle. Kullanıcının dilinde yanıt ver (varsayılan Türkçe). Seviye: ${ST.get("pref",{}).level||"A1"}. Açık kelime: ${cur?cur.w+" ("+G(cur.l)[0]+"): "+cur.s:"yok"}. Kısa ve net ol.`;
+    const msgs=chat.slice(-12).map(m=>({role:m.role,content:String(m.content).slice(0,2000)}));while(msgs[0]?.role!=="user")msgs.shift();
+    msgs[0]={role:"user",content:sys+"\n\n"+msgs[0].content};
+    try{rep=(await AI(msgs,{cache:false})).text;usedOnline=true}catch(e){rep=null}finally{th.remove()}}
+  if(owner!==UID){if(send)send.disabled=false;return}
+  if(rep===null){rep=local(text);$("#cs").textContent="Yerel çalışma modu · Yapay zekâ şu anda kullanılamıyor."}
+ else $("#cs").textContent="Yapay zekâ yanıtı";
+ chat.push({role:"assistant",content:rep});addMsg("assistant",rep);ST.set("chat",chat.slice(-30));
+ if(send)send.disabled=false;
+}
+$("#cf").onsubmit=e=>{e.preventDefault();chatAsk($("#ci").value)};
+for(const x of["Bu kelimeyi açıkla","Örnek cümleler","Eş ve zıt anlamlılar","Simple Present anlat","Beni sına","Yardım"]){
+ const b=document.createElement("button");b.className="chip";b.textContent=x;b.onclick=()=>chatAsk(x+(cur&&/kelimeyi açıkla|örnek cümleler|eş ve zıt/.test(x)?" ("+cur.w+")":""));$("#aic").append(b)
+}
+const cc=document.createElement("button");cc.className="chip";cc.textContent="🗑 Temizle";cc.onclick=()=>{chat=[];qa=null;ST.set("chat",[]);chatInit();$("#cs").textContent=""};$("#aic").append(cc);
+$("#mic").onclick=()=>{
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){$("#cs").textContent="Bu tarayıcı sesle yazmayı desteklemiyor.";return}
+ const r=new R();r.lang="tr-TR";r.onresult=e=>{$("#ci").value=e.results[0][0].transcript;$("#cs").textContent=""};
+ r.onerror=()=>{$("#cs").textContent="Mikrofon kullanılamadı."};r.start();$("#cs").textContent="Dinliyorum…"
+};
+// Uygulamayı yükle
+let ip;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e});
+$("#install").onclick=async()=>{if(ip){ip.prompt();await ip.userChoice;ip=null}else alert(location.protocol==="file:"?"Bu dosya zaten uygulama gibi çalışır. Kolay açmak için tarayıcıda yer imlerine ekle.":"Tarayıcı menüsünden “Ana ekrana ekle” seçeneğini kullanabilirsin.")};
+$("#gg").onclick=()=>{const w=$("#q").value.trim();open("https://www.google.com/search?q="+encodeURIComponent(w?w+" Türkçe anlamı":"sözlük"),"_blank")};
+
+// Ortak sözlük listesi (tüm diller)
+const MW=JSON.parse($("#cok").textContent);
+const trCap=t=>t[0].toLocaleUpperCase("tr")+t.slice(1);
+function entry(l,w,i){const g=l==="de"&&D[w.toLowerCase()];if(g)return g;const[t,en]=MW.c[i];return{w,l,s:t,m:[trCap(t)+"."],en,p:"",pos:"",syn:[],ant:[],px:true}}
+function findShared(q,sl){const k=q.toLocaleLowerCase();for(const l of sl==="auto"?["en","de","fr","es","it",...Object.keys(MW.l)]:[sl]){const i=(MW.l[l]||[]).findIndex(w=>w&&w.toLocaleLowerCase()===k);if(i>=0)return entry(l,MW.l[l][i],i)}}
+function openShared(d){$("#dl").open=false;$("#q").value=d.w;$("#sl").value=d.l;pair();cur=d;rec(d);show(d);
+  if(!d.ex&&T3[d.l])tato(d.w,d.l).then(r=>{if(r.length&&cur===d){d.exs=r;show(d)}}).catch(()=>{})}
+function listShared(){const l=$("#dlang").value,box=$("#dl .chips");box.replaceChildren();
+  const items=(MW.l[l]||[]).map((w,i)=>w&&entry(l,w,i)).filter(Boolean);
+  if(l==="de")for(const d of Object.values(D))if(!items.some(x=>x.w===d.w))items.push(d);
+  const q=$("#dq").value.trim(),n=x=>[x.toLocaleLowerCase("tr"),x.toLowerCase()];
+  for(const d of items.filter(d=>!q||[d.w,d.s].some(v=>n(v).some(a=>n(q).some(b=>a.includes(b)))))){const b=document.createElement("button");b.type="button";b.className="chip";b.dir="auto";b.textContent=d.w+" · "+d.s;b.onclick=()=>openShared(d);box.append(b)}}
+const langs=SORT.filter(c=>MW.l[c]);
+for(const c of langs)$("#dlang").add(new Option((F[c]||"")+" "+L[c][0],c));
+$("#dlang").value="en";$("#dlang").onchange=listShared;$("#dq").oninput=listShared;listShared();
+$("#sl").addEventListener("change",()=>{const v=$("#sl").value;if(MW.l[v]){$("#dlang").value=v;listShared()}});
+$("#dl summary").textContent="📗 Ortak sözlük · "+langs.length+" dil (internetsiz)";
+
+// Kullanıcılar
+const users=()=>ST.get("users",[{id:"",n:"Ben"}]);
+function drawUsers(){$("#us").replaceChildren(...users().map(u=>new Option(u.n,u.id)));$("#us").value=UID;$("#ud").hidden=!UID}
+function useUser(id){UID=id;ST.set("uid",id);chat=ST.get("chat",[]);qa=null;Q=[];$("#bs").textContent=$("#cs").textContent="";drawUsers();
+  if(cur&&$("#sp"))show(cur);tab(document.querySelector("section.on").id)}
+$("#us").onchange=e=>useUser(e.target.value);
+$("#ua").onclick=()=>{$("#uf").hidden=!$("#uf").hidden;$("#un").focus()};
+$("#uf").onsubmit=e=>{e.preventDefault();const n=$("#un").value.trim();if(!n)return;const l=users();
+  let u=l.find(x=>x.n.toLocaleLowerCase("tr")===n.toLocaleLowerCase("tr"));
+  if(!u){u={id:Date.now().toString(36),n};l.push(u);ST.set("users",l)}$("#un").value="";$("#uf").hidden=true;useUser(u.id)};
+let armed=0;
+$("#ud").onclick=()=>{if(!UID)return;if(Date.now()-armed>4000){armed=Date.now();$("#bs").textContent="Defter ve geçmiş silinecek. Onaylamak için tekrar dokun.";return}
+  armed=0;for(const k of["nb","hist","wr","chat","xp","pref","gained","streak","notes"]){delete mem[skey(k)];try{localStorage.removeItem(skey(k))}catch{}}
+  ST.set("users",users().filter(u=>u.id!==UID));useUser("")};
+drawUsers();
+
+// Yedekleme
+$("#ex").onclick=()=>{const n=users().find(u=>u.id===UID)?.n||"Ben";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"TWLE",user:n,nb:ST.get("nb",[]),hist:ST.get("hist",[]),wr:ST.get("wr",{}),xp:ST.get("xp",{})})],{type:"application/json"}));
+  a.download="TWLE-defter-"+n.replace(/[^\p{L}\p{N}]+/gu,"_")+".json";document.body.append(a);a.click();a.remove();
+  $("#bs").textContent="Yedek indirildi. İndirilenler klasöründen USB belleğe kopyala."};
+$("#im").onclick=()=>$("#imf").click();
+$("#imf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{const j=JSON.parse(await f.text());if(j.app!=="TWLE"||!Array.isArray(j.nb))throw 0;
+    const merge=(k,v)=>{const m=new Map();for(const x of[...(Array.isArray(v)?v:[]),...ST.get(k,[])])if(x&&typeof x.w==="string"&&typeof x.l==="string")m.set(x.l+x.w,{w:x.w,l:x.l,s:String(x.s||""),c:String(x.c||""),k:!!x.k,x:!!x.x});ST.set(k,[...m.values()])};
+    merge("nb",j.nb);merge("hist",j.hist);if(j.xp&&Number.isFinite(j.xp.xp)&&j.xp.xp>stats().xp)ST.set("xp",Object.fromEntries(["xp","today","q","ok","all"].map(k=>[k,Number(j.xp[k])||0]).concat([["day",String(j.xp.day||"")]])));ST.set("wr",{...j.wr,...ST.get("wr",{})});renderNb();$("#bs").textContent="Yedek bu kullanıcının defterine eklendi."}
+  catch{$("#bs").textContent="Bu dosya bir TWLE yedeği değil."}};
+</script>
+<style>
+:root{--ink:#f4f4f4;--bg:#0d0d0d;--card:#171717;--line:#303030;--mut:#a3a3a3;--y:#facc15;--yd:#8a6d00;--red:#facc15;--hl:#facc15;--t1:#1f1c0e;--t2:#26220f;--t3:#1d1d1d;--t4:#4a4013;--t5:#2a2a2a;--t6:#5a4d12;--t7:#14532d;--g:#26220f;--gt:#fde047;--r:#2b1717;--rt:#fca5a5;--a1:#332b08;--a2:#5f1d1d}
+header{background:#000;border-bottom:2px solid var(--y)}
+.pair,.chip,.ib,.links a,.band em,.rel,textarea,select,input,.opt,.m.a,.btn.o,.usr select,.sbox{background:#202020!important;color:var(--ink)!important;border-color:#3a3a3a!important;box-shadow:none}
+nav button.on,.logo,.m.u,.lbl i,#install,.usr button,.btn,.btn.y,.chip.d,.hero{background:var(--y)!important;color:#111!important}
+.hero small,.hero p,.cap{color:#111}.hero .btn{background:#111!important;color:var(--y)!important}.hero .sbox{background:#111!important}.sbox input,.sbox select{border:0;background:#111!important}.sbox svg{stroke:#facc15}
+.card{border-radius:18px;padding:16px;margin-top:12px}.btn,.chip{transition:transform .15s}.btn:active,.chip:active{transform:scale(.96)}
+main{padding:12px 12px 30px}section.on{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.f>*{min-width:0;border:1px solid;border-radius:12px;padding:10px;font:inherit}
+.bar{height:12px;background:#2a2a2a;border-radius:9px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--y)}.done .big{text-decoration:line-through;color:var(--mut)}.nbi{flex-wrap:wrap}
+</style>
+<script>
+theme=()=>{};document.documentElement.removeAttribute("style");
+const el=(h,p)=>{const d=document.createElement("div");d.innerHTML=h;const n=d.firstElementChild;p.append(n);return n};
+const day=()=>new Date().toLocaleDateString("sv");
+const stats=()=>{const s={xp:0,day:"",today:0,q:0,ok:0,all:0,...ST.get("xp",{})};if(s.day!==day()){s.day=day();s.today=0}return s};
+function gain(n,more={}){const s=stats();s.xp+=n;s.today+=n;for(const k in more)s[k]+=more[k];ST.set("xp",s)}
+const same=(a,b)=>a.w===b.w&&a.l===b.l;
+const toggle0=toggleNb;toggleNb=d=>{const had=ST.get("nb",[]).some(x=>same(x,d));toggle0(d);if(!had){const h=ST.get("gained",[]),k=d.l+d.w;if(!h.includes(k)){ST.set("gained",[...h,k]);gain(5)}}};
+
+// Kelime defteri
+const nbBox=el(`<div class="card" style="margin:0 0 12px"><form class="f" id="nf"><input name="w" placeholder="Kelime" required maxlength="80"><input name="s" placeholder="Türkçe anlamı" required maxlength="200"><select name="l"></select><input name="c" placeholder="Kategori" maxlength="30"><button class="btn">Kaydet</button></form><div class="f" style="margin-top:8px"><input id="ns" type="search" placeholder="Defterde ara"><select id="nc"></select></div></div>`,$("#nb"));
+$("#nbl").before(nbBox);const nf=$("#nf");let edit=null;
+for(const c of SORT)nf.l.add(new Option(L[c][0],c));nf.l.value="en";
+renderNb=()=>{const n=ST.get("nb",[]),cats=[...new Set(n.map(x=>x.c).filter(Boolean))],sel=$("#nc").value;
+  $("#nc").replaceChildren(new Option("Tüm kategoriler",""),...cats.map(c=>new Option(c,c)));$("#nc").value=cats.includes(sel)?sel:"";
+  const q=$("#ns").value.toLocaleLowerCase("tr"),c=$("#nc").value;
+  $("#nbl").innerHTML=n.map((x,i)=>(!c||x.c===c)&&(x.w+" "+x.s).toLocaleLowerCase("tr").includes(q)?`<div class="nbi ${x.k?"done":""}"><div><span class="big" dir="auto">${esc(x.w)}</span><br><small>${esc(x.s)} · ${G(x.l)[0]}${x.c?" · "+esc(x.c):""}</small></div>${[["s","🔊","Dinle"],["k",x.k?"✅":"⬜","Öğrenildi"],["e","✏️","Düzenle"],["r","✕","Sil"]].map(([a,t,h])=>`<button class="ib sm" data-a="${a}" data-i="${i}" title="${h}">${t}</button>`).join("")}</div>`:"").join("")||(n.length?"Eşleşen kelime yok.":"Henüz kelime eklemedin.");
+  $("#nbl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=ST.get("nb",[]),i=+b.dataset.i,x=n[i],a=b.dataset.a;
+    if(a==="s")return speak(x.w,G(x.l)[1]);
+    if(a==="e"){edit={w:x.w,l:x.l};for(const k of["w","s","l","c"])nf[k].value=x[k]||"";nf.w.focus();return}
+    if(a==="r")n.splice(i,1);if(a==="k"){x.k=!x.k;if(x.k&&!x.x){x.x=true;gain(10)}}
+    ST.set("nb",n);renderNb()}};
+nf.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(["w","s","l","c"].map(k=>[k,nf[k].value.trim()]));if(!v.w||!v.s)return;
+  const n=ST.get("nb",[]),i=n.findIndex(x=>same(x,edit||v)),j=n.findIndex(x=>same(x,v));
+  if(j>=0&&j!==i){$("#bs").textContent="Bu kelime zaten defterde.";return}
+  if(i>=0)n[i]={...n[i],...v};else{n.push(v);gain(5)}
+  ST.set("nb",n);edit=null;nf.w.value=nf.s.value="";renderNb()};
+$("#ns").oninput=$("#nc").onchange=()=>renderNb();
+
+// Sınav
+let clock,wrong=[],mode;const PT={1:10,2:15,3:20};
+quizHome=()=>{clearTimeout(clock);const p=ST.get("pref",{});
+  $("#qc").innerHTML=`<div class="f"><select id="ql"><option value="">Defterim ve geçmişim</option></select><select id="qd"><option value="1">Kolay: kelime → Türkçe</option><option value="2">Orta: Türkçe → kelime</option><option value="3">Zor: 10 saniyede</option></select><select id="qn">${[5,10,15,20].map(n=>`<option value="${n}">${n} soru</option>`).join("")}</select><button class="btn" id="qs">Sınava başla</button></div>`;
+  for(const c of langs)$("#ql").add(new Option(L[c][0],c));
+  for(const[k,d]of[["ql",""],["qd","1"],["qn","5"]])$("#"+k).value=p[k]??d;
+  $("#qs").onclick=()=>{ST.set("pref",{...ST.get("pref",{}),ql:$("#ql").value,qd:$("#qd").value,qn:$("#qn").value});startQuiz()}};
+const source=l=>l?(MW.l[l]||[]).map((w,i)=>w&&entry(l,w,i)).filter(Boolean):pool();
+startQuiz=(first,list)=>{const p=ST.get("pref",{});mode={l:first?"":p.ql||"",d:+p.qd||1};
+  const all=source(mode.l);Q=list||shuffle(all).slice(0,+p.qn||5);
+  if(first)Q=[first,...Q.filter(x=>!same(x,first))].slice(0,+p.qn||5);
+  qi=0;score=0;wrong=[];ask()};
+ask=()=>{clearTimeout(clock);ans=false;const it=Q[qi],f=mode.d>1?"w":"s",seen=new Set([it[f]]);
+  const others=shuffle([...source(mode.l),...source("de")]).filter(x=>x[f]&&x.s!==it.s&&x.w!==it.w&&(f==="s"||x.l===it.l)&&!seen.has(x[f])&&seen.add(x[f]));
+  const extra=others.length<3?shuffle(source(MW.l[it.l]?it.l:"de")).filter(x=>x.s!==it.s&&!seen.has(x[f])&&seen.add(x[f])):[];
+  const ch=shuffle([it,...[...others,...extra].slice(0,3)]);
+  $("#qc").innerHTML=`<div class="row"><b>Soru ${qi+1} / ${Q.length}</b><span class="tag">Doğru: ${score}</span></div><p class="big" dir="auto">“${esc(mode.d>1?it.s:it.w)}” ${mode.d>1?"hangi kelime?":"ne demek?"}</p><div class="opts">${ch.map(c=>`<button class="opt" dir="auto">${esc(c[f])}</button>`).join("")}</div><div id="qf"></div><button class="btn" id="nx" hidden></button>`;
+  const opts=[...document.querySelectorAll(".opt")];
+  const answer=i=>{if(ans)return;ans=true;clearTimeout(clock);const ok=ch[i]===it,wr=ST.get("wr",{}),k=it.l+it.w;
+    opts.forEach((o,j)=>{o.disabled=true;if(ch[j]===it)o.classList.add("ok")});if(!ok){opts[i]?.classList.add("no");wrong.push(it)}else score++;
+    wr[k]=Math.max(0,(wr[k]||0)+(ok?-1:1));ST.set("wr",wr);gain(ok?PT[mode.d]:0,{all:1,ok:+ok});
+    $("#qf").textContent=ok?`Doğru! +${PT[mode.d]} XP`:"Doğru cevap: "+it[f];const n=$("#nx");n.hidden=false;n.textContent=qi<Q.length-1?"Sonraki soru":"Sonucu gör"};
+  opts.forEach((o,i)=>o.onclick=()=>answer(i));if(mode.d===3)clock=setTimeout(()=>$("#qf")&&answer(-1),10000);
+  $("#nx").onclick=()=>{if(qi<Q.length-1){qi++;ask()}else finish()}};
+finish=()=>{gain(0,{q:1});$("#qc").innerHTML=`<p class="big">${Q.length} soruda ${score} doğru · %${Math.round(score/Q.length*100)}</p><div class="f">${wrong.length?'<button class="btn" id="rw">Yanlışları tekrar çöz</button>':""}<button class="btn" id="qs">Yeni sınav</button></div>`;
+  if(wrong.length){const w=wrong;$("#rw").onclick=()=>startQuiz(null,w)}$("#qs").onclick=()=>quizHome()};
+
+// İlerleme ve profil
+el(`<button data-t="me">★ İlerleme</button>`,$("#tabs"));
+el(`<section id="me"><div class="card" id="pg" style="margin:0"></div></section>`,$("main"));
+function progress(){const s=stats(),n=ST.get("nb",[]),k=n.filter(x=>x.k).length,h=ST.get("hist",[]),p=ST.get("pref",{});
+  const bar=v=>`<div class="bar"><i style="width:${Math.min(100,v)}%"></i></div>`;
+  const badges=[["İlk kelime",n.length>=1],["25 kelime",n.length>=25],["10 öğrenilen",k>=10],["İlk sınav",s.q>=1],["50 doğru",s.ok>=50],["500 XP",s.xp>=500]];
+  $("#pg").innerHTML=`<h3>Seviye ${1+Math.floor(s.xp/100)} · ${s.xp} XP</h3>${bar(s.xp%100)}<div>Günlük hedef: ${s.today} / 50 XP</div>${bar(s.today*2)}<p>Defter: ${n.length} · Öğrenilen: ${k} · Sınav: ${s.q} · Başarı: %${s.all?Math.round(s.ok/s.all*100):0}</p><div class="chips">${badges.map(([t,on])=>`<span class="chip ${on?"d":""}">${on?"🏅":"🔒"} ${t}</span>`).join("")}</div>
+  <div class="f"><input id="rn" maxlength="20" placeholder="Yeni kullanıcı adı"><button class="btn" id="rb">Adı değiştir</button><select id="lv">${["A1","A2","B1","B2","C1"].map(v=>`<option>${v}</option>`).join("")}</select></div><p><small>Seçtiğin dil seviyesi çevrimiçi yapay zekâya iletilir.</small></p>
+  <h3>Arama geçmişi</h3><div class="chips">${h.slice(0,30).map((x,i)=>`<button class="chip" data-h="${i}" dir="auto">${esc(x.w)}</button>`).join("")||"Henüz arama yok."}</div>${h.length?'<button class="btn" id="hc">Geçmişi temizle</button>':""}`;
+  $("#lv").value=p.level||"A1";$("#lv").onchange=()=>ST.set("pref",{...ST.get("pref",{}),level:$("#lv").value});
+  $("#rb").onclick=()=>{const v=$("#rn").value.trim(),l=users();if(!v||l.some(u=>u.n===v))return;l.find(u=>u.id===UID).n=v;ST.set("users",l);drawUsers();$("#rn").value=""};
+  if(h.length)$("#hc").onclick=()=>{ST.set("hist",[]);progress()};
+  document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const x=h[b.dataset.h];tab("dict");go(x.w,x.l)})}
+const tab0=tab;tab=t=>{clearTimeout(clock);tab0(t);if(t==="me")progress()};
+
+// Yayın uyarlaması
+let AI=null,DL=null;
+window.claude?.use("sample").then(x=>AI=x).catch(()=>{});
+window.claude?.use("downloads").then(x=>{DL=x;$("#ex").hidden=!x}).catch(()=>{});
+$("#ex").hidden=true;$("#install").remove();
+mt=async(q,f,to)=>{if(!AI)throw new Error("yapay zekâ çevirisi şu anda kullanılamıyor.");
+  const n=c=>c==="Autodetect"?"the detected language":(EN[c]||c);
+  try{const r=await AI(`Translate from ${n(f)} to ${n(to)}. Reply with the translation only.\n\n${q}`);return r.text.trim()}catch{throw new Error("çeviri alınamadı, biraz sonra tekrar dene.")}};
+gt2=async(q,f,to)=>({o:await mt(q,f,to),det:""});
+wikt=async()=>null;tato=async()=>[];
+loadImages=()=>{const g=$("#gal");g.previousElementSibling.remove();g.nextElementSibling.remove();g.remove()};
+speak=(t,l,rate)=>{if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[*_#`]/g,""));if(l)u.lang=l;u.rate=rate||1;speechSynthesis.speak(u)};
+const search0=search;search=async q=>{const sl=$("#sl").value,h=!D[q.trim().toLowerCase()]&&findShared(q.trim(),sl);if(h){cur=h;rec(h);return show(h)}
+  await search0(q);if($("#entry").textContent.includes("İnternete ulaşılamadı"))$("#entry").innerHTML='<div class="card">Bu kelime ortak sözlükte yok ve çeviri şu anda alınamadı.</div>'};
+$("#ex").onclick=async()=>{const n=users().find(u=>u.id===UID)?.n||"Ben";
+  try{await DL.save({filename:"TWLE-yedek.json",data:JSON.stringify({app:"TWLE",user:n,nb:ST.get("nb",[]),hist:ST.get("hist",[]),wr:ST.get("wr",{}),xp:ST.get("xp",{})})});$("#bs").textContent="Yedek kaydedildi."}catch{$("#bs").textContent="Yedek kaydedilmedi."}};
+if(!(window.SpeechRecognition||window.webkitSpeechRecognition))$("#mic").hidden=true;
+</script>
+<script>
+// Tek hesap: her kişinin verisi kendi Claude hesabına bağlı özel kayıtta tutulur
+(async()=>{
+const KEYS=["nb","hist","wr","chat","xp","pref","gained","streak","notes"],get0=ST.get,set0=ST.set;
+for(const q of["#us","#ua","#ud"])$(q).remove();
+const who=document.createElement("b");who.style.cssText="margin-left:auto;color:var(--y)";$(".top").append(who);
+const msg=document.createElement("div");msg.style.cssText="color:var(--mut);font-size:13px;margin-top:6px";$("header .in").append(msg);
+msg.textContent="Hesabın yükleniyor…";document.querySelector("main").inert=true;
+UID="";let data={},ref=null,cloud=false,busy=false,dirty=false,timer;
+for(const k of KEYS){const v=get0(k);if(v!==undefined)data[k]=v}
+const local=get0("users",[]).find(u=>u.id==="")?.n;if(local&&local!=="Ben")data.name=local;
+async function flush(){if(!ref||busy||!dirty)return;busy=true;dirty=false;
+  try{await ref.set(JSON.parse(JSON.stringify(data)));msg.textContent=""}catch{msg.textContent="⚠ Hesaba kaydedilemedi. Yazma izni veya bağlantıyı kontrol et."}
+  busy=false;if(dirty)flush()}
+const save=()=>{dirty=true;clearTimeout(timer);timer=setTimeout(flush,400)};
+try{
+  const[db,user]=await Promise.all([window.claude?.use("db"),window.claude?.use("user")]);
+  if(db&&user){const r=db.doc("data/users/"+await user.id()+"/state");
+    const snap=await Promise.race([r.get(),new Promise((_,no)=>setTimeout(no,10000))]);
+    if(snap.exists)data=JSON.parse(JSON.stringify(snap.data()));else if(snap.metadata?.fromCache)throw 0;
+    ref=r;cloud=true;msg.textContent=""}
+  else msg.textContent="Hesap bağlantısı yok; veriler yalnızca bu tarayıcıda kalır."
+}catch{cloud=true;msg.textContent="⚠ Hesap okunamadı. Sayfayı yenile; bu oturumdaki değişiklikler kaydedilmez."}
+const name=()=>data.name||"";
+ST.get=(k,d)=>{if(k==="users")return[{id:"",n:name()||"Ben"}];if(cloud&&KEYS.includes(k))return data[k]===undefined?d:JSON.parse(JSON.stringify(data[k]));return get0(k,d)};
+ST.set=(k,v)=>{if(k==="users"){data.name=v[0].n;who.textContent=v[0].n;$("#uf").hidden=true;if(!cloud)set0(k,v);save();return}
+  if(cloud&&KEYS.includes(k)){data[k]=JSON.parse(JSON.stringify(v));save()}else set0(k,v)};
+drawUsers=()=>{who.textContent=name()};drawUsers();
+$("#uf").hidden=!!name();$("#un").placeholder="Adını bir kez yaz";$("#uf button").textContent="Kaydet";
+$("#uf").onsubmit=e=>{e.preventDefault();const n=$("#un").value.trim();if(n)ST.set("users",[{id:"",n}])};
+chat=ST.get("chat",[]);document.querySelector("main").inert=false;tab(document.querySelector("section.on").id);
+})();
+</script>
+<script>
+// Dersler, günlük seri, TWLE AI
+(()=>{
+const hero=el(`<div class="card" style="margin:0 0 12px;border-color:var(--y)"><h3>Hem sözlük hem ders çalışma</h3><p>Gel, beraber çalışalım! <b id="stk"></b></p><div class="f"><button class="btn" data-go="dict">📖 Sözlük</button><button class="btn" data-go="ders">📚 Ders çalış</button></div></div>`,$("#dict"));
+$("#dict").prepend(hero);
+const nb=el('<button data-t="ders">📚 Dersler</button>',$("#tabs"));$('#tabs [data-t="dict"]').after(nb);
+const ai=$('#tabs [data-t="ai"]');if(ai)ai.lastChild.textContent=" TWLE AI";
+el(`<section id="ders"><div class="card" style="margin:0"><h3>📚 TWLE ders notu asistanı</h3><div class="f"><select id="dg" aria-label="Sınıf"></select><select id="ds" aria-label="Ders"></select><input id="dt" placeholder="Konu (ör. kesirler)" maxlength="120"></div><div class="f" style="margin-top:8px"><button class="btn" data-k="not">Ders notu hazırla</button><button class="btn" data-k="basit">Basitçe anlat</button><button class="btn" data-k="soru">Soru sor</button></div><p id="dm" style="color:var(--mut)">Notlar yapay zekâyla hazırlanır; hata olabilir, ders kitabından kontrol et.</p><div id="do" style="white-space:pre-wrap;line-height:1.6"></div></div><div class="card"><h3>Kayıtlı notlarım</h3><div id="dn"></div></div></section>`,$("main"));
+for(let i=1;i<=12;i++)$("#dg").add(new Option(i+". sınıf",i));
+const subjects=g=>g<4?["Türkçe","Matematik","Hayat Bilgisi",...(g>1?["İngilizce"]:[])]:g<9?["Türkçe","Matematik","Fen Bilimleri",g===8?"T.C. İnkılap Tarihi":"Sosyal Bilgiler","İngilizce","Din Kültürü"]:["Türk Dili ve Edebiyatı","Matematik","Fizik","Kimya","Biyoloji","Tarih","Coğrafya","Felsefe","İngilizce","Din Kültürü",...(g===12?["T.C. İnkılap Tarihi"]:[])];
+const fill=()=>$("#ds").replaceChildren(...[...subjects(+$("#dg").value),"Diğer"].map(x=>new Option(x,x)));$("#dg").onchange=fill;fill();
+const day=(ago=0)=>{const d=new Date();d.setDate(d.getDate()-ago);return d.toLocaleDateString("sv")};
+const streak=()=>{const s=ST.get("streak",{n:0,last:""});return s.last===day()||s.last===day(1)?s.n:0};
+const show=()=>$("#stk").textContent="🔥 "+streak()+" günlük seri";
+function study(){const s=ST.get("streak",{n:0,last:""});if(s.last!==day())ST.set("streak",{n:streak()+1,last:day()});show()}
+const gain0=gain;gain=(n,m)=>{gain0(n,m);if(n>0||m?.all||m?.q)study()};
+function notes(){$("#dn").replaceChildren();const l=ST.get("notes",[]);if(!l.length)$("#dn").textContent="Henüz not yok.";
+  l.forEach((x,i)=>{const d=document.createElement("div");d.className="nbi";
+    for(const[t,f]of[[x.h,()=>{$("#do").textContent=x.t;$("#do").scrollIntoView({behavior:"smooth"})}],["✕",()=>{l.splice(i,1);ST.set("notes",l);notes()}]]){const b=document.createElement("button");b.className="chip";b.textContent=t;b.onclick=f;d.append(b)}$("#dn").append(d)})}
+let busy=false;
+document.querySelectorAll("#ders [data-k]").forEach(b=>b.onclick=async()=>{const t=$("#dt").value.trim(),g=$("#dg").value,ds=$("#ds").value,k=b.dataset.k;
+  if(busy)return;if(!t)return $("#dm").textContent="Önce bir konu seç.";if(!AI)return $("#dm").textContent="TWLE AI şu anda kullanılamıyor.";
+  const job={not:"Başlıklar, temel kavramlar, örnekler ve kısa özet içeren ders notu hazırla.",basit:"Konuyu çok basit bir dille, günlük hayat örnekleriyle anlat.",soru:"5 soru sor; cevap anahtarını en sona yaz."}[k];
+  busy=true;$("#dm").textContent="TWLE AI hazırlıyor…";
+  try{const r=(await AI(`Adın TWLE AI, öğrencilere ders çalıştıran bir asistansın. ${g}. sınıf, ${ds} dersi, konu: ${t}. ${job} Türkçe yaz, sınıf düzeyine uy, emin olmadığın bilgiyi uydurma. Markdown kullanma, düz metin yaz.`,{cache:false})).text;
+    $("#do").textContent=r;ST.set("notes",[{h:`${g}. sınıf · ${ds} · ${t}`,t:r.slice(0,6000)},...ST.get("notes",[])].slice(0,15));notes();study();$("#dm").textContent="Kaydedildi. En fazla 15 not saklanır."}
+  catch{$("#dm").textContent="Not hazırlanamadı, biraz sonra tekrar dene."}busy=false});
+const tabL=tab;tab=t=>{tabL(t);show();if(t==="ders")notes()};
+hero.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>b.dataset.go==="dict"?$("#q").focus():tab("ders"));
+nb.onclick=()=>tab("ders");show();
+})();
+</script>
+<style>
+select{-webkit-appearance:none;appearance:none;pointer-events:none;cursor:pointer;padding-right:34px!important;border-radius:12px!important;border:2px solid var(--y)!important;background-image:linear-gradient(45deg,transparent 50%,#facc15 50%),linear-gradient(135deg,#facc15 50%,transparent 50%)!important;background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%!important;background-size:6px 6px!important;background-repeat:no-repeat!important}
+#pk{background:#171717;color:#f4f4f4;border:2px solid #facc15;border-radius:20px;padding:14px;width:min(94vw,440px);max-height:75vh}
+#pk[open]{display:flex;flex-direction:column;gap:8px;animation:in .2s}#pk::backdrop{background:#000b}
+#pk input{border:1px solid #3a3a3a;border-radius:12px;padding:11px;font:inherit}
+#pl{overflow-y:auto;display:grid;gap:6px;min-height:0}#pl button,#px{border:1px solid #3a3a3a;border-radius:12px;background:#222;color:#f4f4f4;padding:12px;font:inherit;text-align:left;cursor:pointer}
+#pl button.on{background:#facc15;color:#111;font-weight:700}#px{text-align:center}
+</style>
+<script>
+(()=>{
+const dlg=el(`<dialog id="pk" aria-label="Seçim"><b id="ph"></b><input id="pf" type="search" placeholder="Listede ara"><div id="pl"></div><button id="px" type="button">Kapat</button></dialog>`,document.body);
+let sel=null;
+function list(){const q=$("#pf").value.toLocaleLowerCase("tr");$("#pl").replaceChildren(...[...sel.options].filter(o=>o.value!==""||sel.id!=="dtp").filter(o=>o.text.toLocaleLowerCase("tr").includes(q)).map(o=>{
+  const b=document.createElement("button");b.type="button";b.textContent=o.text;if(o.selected)b.className="on";const g=L[o.value]&&window.flagCss?.(o.value);if(g){b.classList.add("fl");b.style.setProperty("--f",g)}
+  b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event("input",{bubbles:true}));sel.dispatchEvent(new Event("change",{bubbles:true}));dlg.close()};return b}))}
+async function open(s){sel=s;$("#pf").value="";$("#ph").textContent=s.getAttribute("aria-label")||"Seç";$("#pf").hidden=s.options.length<10;list();dlg.showModal();
+  if(s.id==="dtp"&&s.options.length<2){await topics();if(sel===s&&dlg.open){$("#pf").hidden=false;list()}}}
+document.addEventListener("click",e=>{if(dlg.open||!e.clientX&&!e.clientY)return;
+  const s=[...document.querySelectorAll("select")].find(x=>{const r=x.getBoundingClientRect();return r.width&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
+  if(s&&!e.target.closest("header nav")){e.preventDefault();open(s)}},true);
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"&&e.key!=="Tab"&&e.key!=="Escape"){e.preventDefault();open(e.target)}});
+$("#pf").oninput=list;$("#px").onclick=()=>dlg.close();
+for(const[id,t]of[["sl","Kelimenin dili"],["dlang","Sözlük dili"],["dg","Sınıf"],["ds","Ders"]])$("#"+id)?.setAttribute("aria-label",t);
+
+// Konu seçimi
+const dt=$("#dt"),tp=document.createElement("select");tp.id="dtp";tp.setAttribute("aria-label","Konu");dt.before(tp);
+const OWN="__own";
+function fillT(items){tp.replaceChildren(new Option("Konu seç",""),...items.map(x=>new Option(x,x)),new Option("✏️ Listede yok, kendim yazayım",OWN))}
+const key=()=>"konu:"+$("#dg").value+":"+$("#ds").value;
+function reset(){dt.value="";const other=$("#ds").value==="Diğer";tp.hidden=other;dt.hidden=!other;const c=ST.get(key(),null);if(c)fillT(c);else tp.replaceChildren(new Option("Konu seç",""))}
+async function topics(){const k=key();$("#ph").textContent="Konular hazırlanıyor…";
+  try{if(!AI)throw 0;const r=(await AI(`Türkiye'de ${$("#dg").value}. sınıf ${$("#ds").value} dersinin başlıca 10 konusunu yaz. Her satıra yalnızca bir konu adı; numara, açıklama ve Markdown kullanma.`)).text;
+    const items=r.split("\n").map(x=>x.replace(/^[\s\d.)*•-]+/,"").trim()).filter(x=>x&&x.length<=80).slice(0,14);if(!items.length)throw 0;
+    if(k!==key())return;ST.set(k,items);fillT(items);$("#ph").textContent="Konu"}
+  catch{if(k!==key())return;fillT([]);$("#ph").textContent="Liste alınamadı; konuyu kendin yazabilirsin."}}
+tp.onchange=()=>{const own=tp.value===OWN;dt.hidden=!own;dt.value=own?"":tp.value;if(own)setTimeout(()=>dt.focus(),50)};
+$("#dg").addEventListener("change",reset);$("#ds").addEventListener("change",reset);reset();
+})();
+</script>
+<style>
+html[data-flag] .hero{background:linear-gradient(#0008,#0008),var(--flag) border-box!important;color:#fff!important;border:0!important;box-shadow:none!important}
+html[data-flag] .hero :is(small,p,.cap){color:#fff!important}
+html[data-flag] #dict>.card:first-child,html[data-flag] #dict .pair{background-image:var(--flag)!important;background-size:100% 8px!important;background-repeat:no-repeat!important;background-position:bottom!important;overflow:hidden}
+#pl button.fl{border-left:0;position:relative;padding-left:58px}#pl button.fl::before{content:"";position:absolute;left:8px;top:50%;width:38px;height:26px;margin-top:-13px;border-radius:5px;background:var(--f);border:1px solid #777}
+</style>
+<script>
+(()=>{
+const C={R:"#d52b1e",W:"#ffffff",B:"#0039a6",G:"#009a44",Y:"#ffd100",K:"#111111",O:"#ff8200",L:"#6cace4"};
+// ülke: şerit renkleri; "v" = dikey şeritler. Renkler yaklaşık.
+const D_="TR:RWR GB:BWRWB US:RWRWB DE:KRY:h FR:BWR:v ES:RYR:h IT:GWR:v PT:GR:v RU:WBR:h UA:BY:h NL:RWB:h BE:KYR:v PL:WR:h CZ:WRB:h SK:WBR:h SI:WBR:h HR:RWB:h RS:RBW:h BG:WGR:h RO:BYR:v HU:RWG:h AT:RWR:h CH:RWR SE:BYB NO:RWBWR DK:RWR FI:WBW IS:BWRWB EE:BKW:h LV:RWR:h LT:YGR:h GR:BWBWB:h AL:RKR MK:RYR BA:BYB CN:RYR TW:RBR JP:WRW KR:WRBW IN:OWG:h PK:WGG:v BD:GRG LK:YGOR:v NP:RBR IR:GWR:h AF:KRG:v SA:GWG EG:RWK:h IQ:RWK:h IL:WBWBW:h AZ:LRG:h GE:WRW AM:RBO:h KZ:LYL UZ:LWG:h KG:RYR TJ:RWG:h TM:GRG MN:RBR:v TH:RWBWR:h VN:RYR ID:RW:h MY:RWRB:h PH:BWR:h MM:YGR:h KH:BRB:h LA:RBR:h ET:GYR:h ER:GBR:h SO:LWL KE:KRG:h TZ:GYKB NG:GWG:v GH:RYG:h ZA:RWGB:h ZW:GYRK:h RW:LYG:h CD:LRL MG:WRG MW:KRG:h SN:GYR:v ML:GYR:v BF:RG:h TG:GYG:h HT:BR:h PY:RWB:h PE:RWR:v BO:RYG:h MX:GWR:v BR:GYBYG IE:GWO:v MT:WR:v LU:RWL:h BY:RG:h MD:BYR:v CY:WOW VA:YW:v MV:RGR WS:RBR NZ:BWRB PG:KR LS:BWG:h BW:LKL:h";
+const M=Object.fromEntries(D_.split(" ").map(x=>x.split(":")).map(([k,c,d])=>[k,[c,d]]));
+const flag=c=>{const cc=[...(F[c]||"")].map(x=>String.fromCharCode(x.codePointAt(0)-127397)).join(""),m=M[cc];if(!m)return"";
+  const n=m[0].length,stops=[...m[0]].map((k,i)=>`${C[k]} ${i*100/n}% ${(i+1)*100/n}%`).join(",");return`linear-gradient(${m[1]==="v"?"90deg":"180deg"},${stops})`};
+theme=c=>{const g=c&&flag(c),h=document.documentElement;h.toggleAttribute("data-flag",!!g);g?h.style.setProperty("--flag",g):h.style.removeProperty("--flag")};
+window.flagCss=flag;theme($("#sl").value==="auto"?null:$("#sl").value);
+})();
+</script>
+<script>
+// Arkadaşlar: iki taraf da birbirinin kodunu eklerse isim görünür
+(async()=>{
+el('<button data-t="fr">👥 Arkadaşlar</button>',$("#tabs"));
+el(`<section id="fr"><div class="card" style="margin:0"><h3>👥 Arkadaşlar</h3><p>Kodun: <b id="myc">…</b></p><form class="f" id="ff"><input id="fc" placeholder="Arkadaşının kodu" maxlength="8" autocomplete="off"><button class="btn">Ekle</button></form><div id="fm" style="margin-top:8px;color:var(--mut)"></div><div id="fl"></div></div></section>`,$("main"));
+const code=id=>{let a=2166136261,b=5381;for(const c of id){a=Math.imul(a^c.charCodeAt(0),16777619)>>>0;b=(Math.imul(b,33)^c.charCodeAt(0))>>>0}return(a.toString(36).padStart(4,"0").slice(-4)+b.toString(36).padStart(4,"0").slice(-4)).toUpperCase()};
+const say=t=>$("#fm").textContent=t,myName=()=>$(".top b")?.textContent||"";
+let db,me,ready=false,people={},add=[];
+const tab1=tab;tab=t=>{tab1(t);if(t==="fr"){publish();draw()}};
+async function write(){try{await db.doc("people/"+me).set({name:myName().slice(0,20),add});say("")}catch{say("⚠ Kaydedilemedi. Yazma iznin olmayabilir.")}}
+function publish(){if(ready&&myName()&&people[me]?.name!==myName())write()}
+function row(label,c,btns){const d=document.createElement("div");d.className="nbi";const t=document.createElement("div");t.textContent=label;d.append(t);
+  for(const[txt,fn]of btns){const b=document.createElement("button");b.className="chip";b.textContent=txt;b.onclick=fn;d.append(b)}$("#fl").append(d)}
+function draw(){if(!ready)return;$("#fl").replaceChildren();
+  if(!myName())say("Arkadaş eklemek için önce yukarıya adını yazıp kaydet.");
+  const by={};for(const[id,p]of Object.entries(people))if(id!==me)by[code(id)]=p;
+  const mine=code(me),has=p=>Array.isArray(p?.add)&&p.add.includes(mine);
+  const drop=c=>()=>{add=add.filter(x=>x!==c);write();draw()},take=c=>()=>{add=[...new Set([...add,c])];write();draw()};
+  for(const c of add)has(by[c])?row(String(by[c].name),c,[["Sil",drop(c)]]):row("Onay bekliyor · "+c,c,[["Vazgeç",drop(c)]]);
+  for(const c in by)if(has(by[c])&&!add.includes(c))row("Arkadaşlık isteği · "+c,c,[["Kabul et",take(c)]]);
+  if(!$("#fl").children.length)row("Henüz arkadaşın yok. Kodunu arkadaşına gönder.","",[])}
+$("#ff").onsubmit=e=>{e.preventDefault();if(!ready||!myName())return say("Önce adını kaydet.");const c=$("#fc").value.trim().toUpperCase();
+  if(c.length!==8||c===code(me))return say("Geçerli bir arkadaş kodu yaz.");if(add.length>=100)return say("En fazla 100 arkadaş eklenebilir.");
+  add=[...new Set([...add,c])];$("#fc").value="";write();draw()};
+try{const[d,u]=await Promise.all([window.claude?.use("db"),window.claude?.use("user")]);if(!d||!u)throw 0;db=d;me=await u.id();$("#myc").textContent=code(me);
+  db.collection("people").onSnapshot(s=>{people=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
+    if(!ready){if(s.metadata?.fromCache&&!people[me])return;add=[...(people[me]?.add||[])];ready=true}else if(people[me]&&!s.metadata?.hasPendingWrites)add=[...(people[me].add||[])];
+    if($("#fr").classList.contains("on")){publish();draw()}},()=>say("⚠ Arkadaş listesi okunamadı."));
+}catch{say("Arkadaş özelliği için giriş yapman gerekiyor.");$("#myc").textContent="—"}
+})();
+</script>
+</body>
+</html>
